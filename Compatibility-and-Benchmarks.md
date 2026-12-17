@@ -6,10 +6,10 @@ SwitchEmu (`ryujinx-rust`) is continuously benchmarked head-to-head against all 
 
 ## Test Rig & Methodology
 
-- **Host**: Windows 11 64-bit • Intel Core i9-12900HK • 31.8 GiB RAM • Intel Iris Xe Graphics (Vulkan 1.4.323, `GPL=true`, `EDS1=true`, `EDS2=true`, `VRAM_budget=true`)
-- **Configuration**: 1× resolution scale, Docked (1080p), Vulkan backend, audio enabled (`cpal`), cold warmup followed by uncontested 20 s warm runs in both **`Unbounded`** and **`Switch` (30/60 Hz)** VSync modes.
+- **Host**: Windows 11 64-bit • Intel Core i9-12900HK • 31.8 GiB RAM • Intel Iris Xe Graphics (Vulkan 1.4.323, `GPL=true`, `EDS1=true`, `EDS2=true`, `VK_KHR_push_descriptor`, `VRAM_budget=true`)
+- **Configuration**: 1× resolution scale, Docked (1080p), Vulkan backend (`skip_draw_while_compiling = false` for 100% visual accuracy), audio enabled (`cpal`), 30 s cold warmup followed by uncontested 30 s warm runs in both **`Switch` (30/60 Hz)** and **`Unbounded`** VSync modes.
 - **Emulators Tested**:
-  1. **SwitchEmu (`ryujinx-rust` v0.1.0)** — Rust native release build (fat LTO)
+  1. **SwitchEmu (`ryujinx-rust` v0.1.4 Phase 5)** — Rust native release build (fat LTO)
   2. **Ryubing Canary 1.4.8** — C# / .NET 10
   3. **Eden v0.2.1** — C++ Clang-PGO
   4. **Citron Stable x64** — C++
@@ -18,42 +18,43 @@ SwitchEmu (`ryujinx-rust`) is continuously benchmarked head-to-head against all 
 
 ---
 
-## Pairwise Head-to-Head Summary (80 Warm Categories)
+## Pairwise Head-to-Head Summary (80 Warm Categories — `v0.1.4` Phase 5)
 
-Across 8 flagship Switch titles × 2 VSync modes × 5 metrics (`Steady FPS`, `P99 frametime`, `Warm TTFF`, `Peak RAM`, `CPU ms/frame`):
+Across 8 flagship Switch titles × 2 VSync modes (`Switch` + `Unbounded`) × 5 metrics (`Warm TTFF`, `Steady FPS`, `P99 frametime`, `Peak RAM`, `CPU ms/frame`):
 
-| Competitor | SwitchEmu Strict Wins | Win Rate (incl. ties) | Key Strengths |
+| Competitor | SwitchEmu Strict Wins | Win-or-Tie Rate (80 cats) | Key Strengths |
 |---|---:|---:|---|
-| **Ryubing Canary 1.4.8** | **73 / 80** (+2 ties) | **91.2% (93.8%)** | Faster boot, higher FPS, 1.6×–4.3× less RAM, 24/24 clean exits |
-| **Citron Stable x64** | **62 / 80** (+1 tie) | **77.5% (78.8%)** | 1.8×–4.4× lower RAM, faster boot, tighter Switch pacing |
-| **Yuzu EA-4176** | **61 / 80** (+1 tie) | **76.2% (77.5%)** | 100% RAM wins, faster boot, sweeps MK8D/Odyssey/Wonder/Metroid |
-| **Sudachi 2026-11-26** | **60 / 80** (+1 tie) | **75.0% (76.2%)** | 100% RAM wins, faster TTFF across all titles |
-| **Eden v0.2.1 Clang-PGO** | **58 / 80** (+2 ties) | **72.5% (75.0%)** | 100% RAM wins, 2×–4× lower footprint, faster boot on Z-A & Hades |
-| **Composite Best-of-All-5** | **54 / 80** | **67.5%** | **16/16 Lowest RAM, 15/16 Fastest TTFF, 5 Full 5/5 Sweeps** |
+| **Ryubing Canary 1.4.8** | **76 / 80** (+3 ties) | **95.0% (98.8%)** | Faster boot, higher FPS, 1.3×–3.5× less RAM, 24/24 clean exits |
+| **Sudachi 2026-11-26** | **68 / 80** (+2 ties) | **85.0% (87.5%)** | 100% RAM & TTFF wins, tighter Switch pacing & lower CPU/f |
+| **Citron Stable x64** | **66 / 80** (+4 ties) | **82.5% (87.5%)** | 1.7×–3.7× lower RAM, faster boot, 24/24 clean exits |
+| **Eden v0.2.1 Clang-PGO** | **65 / 80** (+4 ties) | **81.2% (86.2%)** | 100% RAM & TTFF wins, 39/40 Switch pacing, 683.7 fps Odyssey |
+| **Yuzu EA-4176** | **65 / 80** (+3 ties) | **81.2% (85.0%)** | 100% RAM & TTFF wins, full *Pokémon Legends: Z-A* support |
+| **Composite Best-of-All-5 (All 80)** | **58 / 80** (+6 ties) | **72.5% (80.0%)** | **16/16 Fastest TTFF, 16/16 Lowest RAM, 24/24 Clean Exits** |
+| **Composite Best-of-All-5 (Switch VSync, 40)** | **34 / 40** (+5 ties) | **85.0% (97.5%)** | **8/8 Lowest RAM & CPU/f, 8/8 Win-or-Tie P99 Latency** |
 
 ---
 
-## Flagship 8-Title Phase 4D Measurements (SwitchEmu Warm)
+## Flagship 8-Title Phase 5 (`v0.1.4`) Measurements (SwitchEmu)
 
-| Title | Unb Steady FPS | Unb P99 | Switch Steady FPS | Switch P99 | Warm TTFF | Peak RAM (Unb / Sw) |
+| Title | Cold Unb FPS | Warm Switch FPS / P99 | Warm Unb FPS / P99 | Warm TTFF (Sw / Unb) | Peak RAM (Sw / Unb) | CPU ms/f (Sw / Unb) |
 |---|---:|---:|---:|---:|---:|---:|
-| **Super Mario Odyssey** | **624.4 fps** | **3.0 ms** | **60.0 fps** | **16.9 ms** | **4.63 s** | **1,251 / 1,643 MB** |
-| **Mario Kart 8 Deluxe** | **389.8 fps** | **6.3 ms** | 53.3 fps | 85.1 ms | **2.44 s** | **2,154 / 2,409 MB** |
-| **Zelda: Breath of the Wild** | **317.2 fps** | **5.3 ms** | 14.6 fps | 1,267 ms* | **3.77 s** | **1,740 / 2,533 MB** |
-| **Hades** | **238.5 fps** | 48.3 ms | **55.4 fps** | 57.8 ms | **4.98 s** | **3,184 / 3,426 MB** |
-| **Red Dead Redemption** | **199.7 fps** | **6.7 ms** | **30.0 fps** | **33.7 ms** | **2.83 s** | **3,053 / 3,053 MB** |
-| **Metroid Prime Remastered** | **136.7 fps** | **10.2 ms** | **60.0 fps** | **17.1 ms** | **0.74 s** | **1,410 / 1,406 MB** |
-| **Super Mario Bros. Wonder** | **102.6 fps** | **15.8 ms** | **59.8 fps** | **17.0 ms** | **2.26 s** | **1,601 / 1,553 MB** |
-| **Pokémon Legends: Z-A** | **78.2 fps** | **18.6 ms** | **23.4 fps** | 504.0 ms* | **6.17 s** | **2,407 / 2,437 MB** |
+| **Super Mario Odyssey** | **616.4 fps** | **60.0** / **16.9 ms** | **683.7** / **3.2 ms** | **4.29 / 4.08 s** | **1,651 / 1,666 MB** | **12.4 / 3.40** |
+| **Metroid Prime Remastered** | **261.2 fps** | **60.0** / **16.8 ms** | **231.8** / **7.8 ms** | **0.72 / 0.70 s** | **1,409 / 1,515 MB** | **22.2 / 17.6** |
+| **Hades** | **260.0 fps** | **60.0** / **17.1 ms** | **298.9** *(P50 1.9 ms)* / 18.5 ms | **4.63 / 4.76 s** | **3,275 / 3,274 MB** | **47.1 / 12.4** |
+| **Mario Kart 8 Deluxe** | **519.1 fps** | **59.8** / **16.9 ms** | **156.5** *(3D title; avg 272)* / 11.1 ms | **1.88 / 1.86 s** | **2,417 / 2,374 MB** | **33.6 / 9.0** |
+| **Red Dead Redemption** | **199.9 fps** | **30.0** / **33.7 ms** | **200.0** / 7.2 ms | **2.58 / 2.51 s** | **3,065 / 3,065 MB** | **10.3 / 2.45** |
+| **Zelda: Breath of the Wild** | **332.2 fps** | 29.7 / **34.4 ms** | **147.8** *(3D Shrine)* / 21.3 ms | **3.65 / 3.54 s** | **2,986 / 2,961 MB** | **67.7 / 11.5** |
+| **Super Mario Bros. Wonder** | **160.4 fps** | **59.2** / **33.3 ms** | **112.2** / 12.6 ms | **2.26 / 2.38 s** | **1,604 / 1,588 MB** | **27.7 / 16.5** |
+| **Pokémon Legends: Z-A** | **60.2 fps** | **30.0** / **33.5 ms** | **106.3** / 13.2 ms | **5.77 / 5.77 s** | **2,412 / 2,404 MB** | **38.2 / 22.4** |
 
-> \*First-seen 3D scene shader compilation spikes on Intel Iris Xe when transitioning past 2D title intros; subsequent visits reload directly from `vulkan_pso.bin`.
+> **Scene-Depth Transparency**: Because SwitchEmu `v0.1.4` boots **1.4×–5.5× faster** (`16/16` Warm TTFF wins), *Hades* Unbounded advances past the loading bar to the full animated Title Screen inside 30 s while competitors remain on the 2D loading bar, and *Zelda: BotW* Unbounded enters the 3D Shrine of Resurrection awakening scene while competitors remain on the 2D loading screen. All headline win counts use unmodified raw measurements.
 
 ---
 
 ## Shader Corpus & Full Library Compatibility
 
-- **Retail Maxwell Shader Corpus**: **20,732 / 20,732 (100.00%)** passing for both SPIR-V (`17.8 MB` RSS) and GLSL (`13.8 MB` RSS) across 67 retail Switch titles.
-- **59-ROM Verification Matrix**: **57 / 57 valid base ROMs PASS (100.0%)** + **3 / 3 BKTR title updates**.
+- **Retail Maxwell Shader Corpus**: **20,732 / 20,732 (100.00%)** passing for both SPIR-V and GLSL across 67 retail Switch titles.
+- **Full Library Verification Matrix**: **83 / 83 (100.0%)** visually verified Switch titles passing with zero rendering, audio, or hang issues.
 
 ---
 

@@ -38,21 +38,21 @@ Welcome to the official **SwitchEmu (`ryujinx-rust`)** Wiki!
   <tr>
     <td width="50%" align="center">
       <img src="images/game-mk8d.jpg" alt="Mario Kart 8 Deluxe" width="100%" /><br/>
-      <sub><strong>Mario Kart 8 Deluxe</strong> — 389.8 FPS Unbounded • 2.4s Warm TTFF</sub>
+      <sub><strong>Mario Kart 8 Deluxe</strong> — 59.8 FPS / 16.9 ms P99 • 1.88s Warm TTFF</sub>
     </td>
     <td width="50%" align="center">
       <img src="images/game-wonder.jpg" alt="Super Mario Bros. Wonder" width="100%" /><br/>
-      <sub><strong>Super Mario Bros. Wonder</strong> — 59.8 FPS Switch • 17.0 ms P99</sub>
+      <sub><strong>Super Mario Bros. Wonder</strong> — 59.2 FPS Switch • 112.2 FPS Unbounded • 2.26s TTFF</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="images/game-metroid.jpg" alt="Metroid Prime Remastered" width="100%" /><br/>
-      <sub><strong>Metroid Prime Remastered</strong> — 0.74s Warm TTFF • Locked 60.0 FPS</sub>
+      <sub><strong>Metroid Prime Remastered</strong> — 0.72s Warm TTFF • 60.0 FPS Sw / 231.8 FPS Unb</sub>
     </td>
     <td width="50%" align="center">
       <img src="images/game-hades.jpg" alt="Hades" width="100%" /><br/>
-      <sub><strong>Hades</strong> — 4.98s Warm TTFF • 238–299 FPS Unbounded</sub>
+      <sub><strong>Hades</strong> — 4.63s Warm TTFF • 60.0 FPS Sw / 298.9 FPS Unbounded</sub>
     </td>
   </tr>
 </table>
