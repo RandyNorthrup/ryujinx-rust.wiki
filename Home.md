@@ -16,7 +16,7 @@ Welcome to the official **SwitchEmu (`ryujinx-rust`)** Wiki!
 | **[User Guide & Controls](User-Guide-and-Controls)** | Desktop GUI walkthrough, Updates/DLC/Mods/Cheats, save backup & external emulator import, live hotkeys (`F1`–`F11`) |
 | **[Graphics & Performance Tuning](Graphics-and-Performance-Tuning)** | Vulkan GPL/EDS1/2, resolution scaling, FSR/FXAA/SMAA, PPTC JIT cache, VSync modes & hardware presets |
 | **[Architecture & Crates](Architecture-and-Crates)** | 31-crate workspace topology, Mermaid system diagram, shader compiler corpus verification |
-| **[Compatibility & Benchmarks](Compatibility-and-Benchmarks)** | Certified 6-emulator head-to-head benchmark tables, 59-ROM matrix & live gameplay gallery |
+| **[Compatibility & Benchmarks](Compatibility-and-Benchmarks)** | Certified `v0.2.0` hardware-exactness & 6-emulator benchmarks, 84/84 verified library & live gameplay gallery |
 | **[Security, Compliance & Mirrors](Security-Compliance-and-Mirrors)** | OpenSSF Best Practices (`#18269`), CodeQL, Scorecard, ASan/Coverage, Sigstore provenance & 3-provider Git/Wiki mirrors |
 | **[Troubleshooting & FAQ](Troubleshooting-and-FAQ)** | Keys/firmware matching, cache purging, driver tips & bug-report log collection |
 
