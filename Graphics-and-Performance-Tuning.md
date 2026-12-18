@@ -8,9 +8,10 @@ SwitchEmu is engineered from the ground up in Rust to minimize frame-time jitter
 
 ### Vulkan (Recommended Default)
 Built directly on `ash` + `gpu-allocator` with modern zero-stutter Vulkan extensions automatically detected at startup:
-- **`VK_EXT_graphics_pipeline_library` (GPL)**: Splits pipelines into 4 reusable libraries (Vertex Input, Pre-Rasterization, Fragment Shader, Fragment Output) for sub-millisecond fast linking without blocking on monolithic pipeline recompilation.
+- **`VK_EXT_graphics_pipeline_library` (GPL)**: Splits pipelines into 4 reusable libraries (Vertex Input, Pre-Rasterization, Fragment Shader, Fragment Output) with parallel dual-stage fast-linking and an isolated background LTO worker cache.
 - **`VK_EXT_extended_dynamic_state` (EDS1 & EDS2)**: Moves topology, primitive restart, cull mode, front face, depth/stencil test, and rasterizer discard to dynamic command-buffer state—slashing pipeline permutations dramatically.
-- **Lock-Free Vertex Format Cache & Cached FB/PSO Fast Path**: Eliminates per-draw mutex contention and heap allocations on steady-state draw loops.
+- **`VK_EXT_conditional_rendering`**: Executes Maxwell occlusion-query conditional rendering directly on the GPU with zero mid-frame CPU stalls.
+- **Zero-Alloc Draw Hot Path & `VK_KHR_push_descriptor`**: Per-submission `ResolvedBindings` UBO/SSBO/VB/IB cache with 64-bucket per-handle mirror generations, lock-free `validated_live_gen` & `dyn_state_gen` fast-skip, batched VB/IB binds, persistently-mapped `StagingRing`, and monomorphized `GPFifoProcessor` dispatch.
 - **Pre-Acquire Command Submission Overlap**: Offscreen 3D render passes flush to the GPU *before* `vkAcquireNextImageKHR`, overlapping 3D rasterization with presentation swapchain acquisition.
 - **Persistent Disk Caches**: Both translated SPIR-V shader caches and Vulkan driver `VkPipelineCache` (`vulkan_pso.bin`) persist automatically per Title ID.
 
