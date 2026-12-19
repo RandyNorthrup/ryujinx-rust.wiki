@@ -16,13 +16,13 @@ Welcome to the official **SwitchEmu (`ryujinx-rust`)** Wiki!
 | **[User Guide & Controls](User-Guide-and-Controls)** | Desktop GUI walkthrough, Updates/DLC/Mods/Cheats, save backup & external emulator import, live hotkeys (`F1`–`F11`) |
 | **[Graphics & Performance Tuning](Graphics-and-Performance-Tuning)** | Vulkan GPL/EDS1/2/Conditional Rendering, resolution scaling, FSR/FXAA/SMAA, PPTC JIT cache, VSync modes & hardware presets |
 | **[Architecture & Crates](Architecture-and-Crates)** | 31-crate workspace topology, Mermaid system diagram, shader compiler corpus verification |
-| **[Compatibility & Benchmarks](Compatibility-and-Benchmarks)** | Certified `v0.2.1` **live 3D in-game under stress** benchmarks, head-to-head vs Ryubing Canary 1.4.8, 84/84 verified library & live gameplay gallery |
+| **[Compatibility & Benchmarks](Compatibility-and-Benchmarks)** | Certified `v0.2.2` **live 3D in-game under stress** benchmarks, head-to-head vs Ryubing Canary 1.4.8, 99/99 verified library & live gameplay gallery |
 | **[Security, Compliance & Mirrors](Security-Compliance-and-Mirrors)** | OpenSSF Best Practices (`#18269`), CodeQL, Scorecard, ASan/Coverage, Sigstore provenance & 3-provider Git/Wiki/Release mirrors |
 | **[Troubleshooting & FAQ](Troubleshooting-and-FAQ)** | Keys/firmware matching, cache purging, driver tips & bug-report log collection |
 
 ---
 
-## Live Screenshots (`v0.2.1` — Zero Title-Screen Policy)
+## Live Screenshots (`v0.2.2` — Zero Title-Screen Policy)
 
 <table>
   <tr>
@@ -38,21 +38,21 @@ Welcome to the official **SwitchEmu (`ryujinx-rust`)** Wiki!
   <tr>
     <td width="50%" align="center">
       <img src="images/game-hades.jpg" alt="Hades — Live Tartarus Combat" width="100%" /><br/>
-      <sub><strong>Hades</strong> — 60.00 FPS Sw (0.10 ms jit) • <strong>121.54 FPS</strong> Unb (2.03× Switch HW)</sub>
+      <sub><strong>Hades</strong> — 59.84 FPS Sw • <strong>144.08 FPS</strong> Unb (2.40× Switch HW)</sub>
     </td>
     <td width="50%" align="center">
       <img src="images/game-metroid.jpg" alt="Metroid Prime Remastered — 1st-Person Visor Combat" width="100%" /><br/>
-      <sub><strong>Metroid Prime Remastered</strong> — 55.15 FPS Sw • <strong>83.63 FPS</strong> Unb (1.39× HW, spotless PBR Arm Cannon)</sub>
+      <sub><strong>Metroid Prime Remastered</strong> — <strong>59.86 FPS</strong> Sw (2.50 ms jit) • <strong>91.76 FPS</strong> Unb (1.53× HW)</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="images/game-witcher3.jpg" alt="The Witcher 3 Complete — Live Velen Mounted Combat" width="100%" /><br/>
-      <sub><strong>The Witcher 3 Complete</strong> — <strong>30.00 FPS</strong> Sw (1.25 ms jit) • <strong>36.69 FPS</strong> Unb (1.22× HW)</sub>
+      <sub><strong>The Witcher 3 Complete</strong> — 28.81 FPS Sw • <strong>40.21 FPS</strong> Unb (1.34× HW)</sub>
     </td>
     <td width="50%" align="center">
       <img src="images/game-mk8d.jpg" alt="Mario Kart 8 Deluxe — Live 12-Kart Stadium Race" width="100%" /><br/>
-      <sub><strong>Mario Kart 8 Deluxe</strong> — 52.30 FPS Sw • <strong>55.28 FPS</strong> Unb (AArch32 12-kart race)</sub>
+      <sub><strong>Mario Kart 8 Deluxe</strong> — 53.63 FPS Sw • <strong>69.70 FPS</strong> Unb (<strong>1.16× HW</strong>, AArch32)</sub>
     </td>
   </tr>
 </table>

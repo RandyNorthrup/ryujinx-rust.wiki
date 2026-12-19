@@ -24,7 +24,7 @@ This guide walks through installing or building **SwitchEmu (`ryujinx-rust`)**, 
 
 ## Option 1: Download a Prebuilt Release
 
-Prebuilt binaries, SPDX 2.3 SBOMs, SHA-256 checksums, and Sigstore build provenance attestations are published on every tagged release:
+Prebuilt **Linux (`x86_64`)** and **Windows (`x86_64`, self-contained `.zip`)** binaries, SPDX 2.3 SBOMs, SHA-256 checksums, and Sigstore build provenance attestations are published atomically on every tagged release:
 
 - **GitHub Releases**: https://github.com/RandyNorthrup/ryujinx-rust/releases
 - **Self-Hosted Forgejo Releases**: https://git.switchemu.dev/RandyNorthrup/ryujinx-rust/releases
@@ -34,6 +34,7 @@ Verify any release artifact before running:
 ```bash
 sha256sum -c SHA256SUMS.txt
 gh attestation verify ryujinx-rust-linux-x86_64.tar.gz --owner RandyNorthrup
+gh attestation verify ryujinx-rust-windows-x86_64.zip --owner RandyNorthrup
 ```
 
 ---

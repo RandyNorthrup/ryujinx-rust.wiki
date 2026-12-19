@@ -34,8 +34,8 @@ All GitHub Actions workflows use **SHA-pinned action commits** and **least-privi
 4. **Dynamic Analysis & Coverage (`security-analysis.yml`)**:
    - Nightly/push **AddressSanitizer (ASan)** + extended `proptest` fuzzing (`PROPTEST_CASES=512`) on unsafe/parser-heavy crates (`ryujinx-memory`, `ryujinx-libhac`, `ryujinx-graphics-shader`, `spv-generator`, `armeilleure`).
    - Automated **`cargo-llvm-cov`** statement & branch code coverage reporting.
-5. **Deterministic Releases & Provenance (`release.yml`)**:
-   - Reproducible builds (`--locked` + `--remap-path-prefix`), immutable GitHub Releases, **SPDX 2.3 SBOM**, `SHA256SUMS.txt`, and cryptographic **Sigstore Build Provenance + SBOM Artifact Attestations**.
+5. **Deterministic Cross-Platform Releases & Provenance (`release.yml`)**:
+   - Reproducible Linux `x86_64` (`.tar.gz`) and Windows `x86_64` (`.zip`) builds (`--locked` + `--remap-path-prefix`), immutable GitHub Releases, **SPDX 2.3 SBOM**, combined `SHA256SUMS.txt`, and cryptographic **Sigstore Build Provenance + SBOM Artifact Attestations**.
 
 ---
 
