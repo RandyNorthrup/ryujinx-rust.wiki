@@ -1,6 +1,6 @@
 # Graphics & Performance Tuning
 
-SwitchEmu is engineered from the ground up in Rust to minimize frame-time jitter, host memory usage, and boot latency without sacrificing hardware accuracy.
+SwitchEmu is engineered from the ground up in Rust to minimize frame-time jitter, host memory usage, and boot latency without sacrificing hardware accuracy across both **Maxwell (Switch 1)** and **Ampere T239 (Switch 2)** titles.
 
 ---
 
@@ -10,9 +10,10 @@ SwitchEmu is engineered from the ground up in Rust to minimize frame-time jitter
 Built directly on `ash` + `gpu-allocator` with modern zero-stutter Vulkan extensions automatically detected at startup:
 - **`VK_EXT_graphics_pipeline_library` (GPL)**: Splits pipelines into 4 reusable libraries (Vertex Input, Pre-Rasterization, Fragment Shader, Fragment Output) with parallel dual-stage fast-linking and an isolated background LTO worker cache.
 - **`VK_EXT_extended_dynamic_state` (EDS1 & EDS2)**: Moves topology, primitive restart, cull mode, front face, depth/stencil test, and rasterizer discard to dynamic command-buffer state—slashing pipeline permutations dramatically.
-- **`VK_EXT_conditional_rendering`**: Executes Maxwell occlusion-query conditional rendering directly on the GPU with zero mid-frame CPU stalls.
-- **Zero-Alloc Draw Hot Path & `VK_KHR_push_descriptor`**: Per-submission `ResolvedBindings` UBO/SSBO/VB/IB cache with 64-bucket per-handle mirror generations, lock-free `validated_live_gen` & `dyn_state_gen` fast-skip, batched VB/IB binds, persistently-mapped `StagingRing`, and monomorphized `GPFifoProcessor` dispatch.
-- **Pre-Acquire Command Submission Overlap**: Offscreen 3D render passes flush to the GPU *before* `vkAcquireNextImageKHR`, overlapping 3D rasterization with presentation swapchain acquisition.
+- **`VK_EXT_conditional_rendering`**: Executes Maxwell/Ampere occlusion-query conditional rendering directly on the GPU with zero mid-frame CPU stalls.
+- **Cross-Frame Persistent Set 1/2/3 Descriptor Sets (`v0.3.0`)**: Exact per-handle reference tracking (`persistent_ref_{img_views,buf_views,samplers,buffers}`) retains compiled descriptor sets across frames without spurious wipes on unrelated transient buffer deletes — cutting steady-state descriptor allocations by **115×** (**`0.33` allocs/frame** on *Super Mario Bros. Wonder*), descriptor bind CPU time by **6.9×**, and GPU dispatch overhead by **2.7×**.
+- **Zero-Alloc Draw Hot Path & `VK_KHR_push_descriptor`**: Split 4-group `ResolvedBindings` (`ubos`, `ssbos`, `texels`, `vbs+ib`), 64-bucket per-handle mirror generations, lock-free `validated_live_gen` & `dyn_state_gen` fast-skip, batched VB/IB binds, persistently-mapped `StagingRing`, lock-free batched multithreaded GAL streaming (`batch_stream.rs`), and monomorphized `GPFifoProcessor` dispatch.
+- **Ampere (`SM_86` / GA10B) Switch 2 Pipeline (`v0.3.0`)**: Full Ampere SASS decoder/translator, compute-emulated Mesh/Task shaders (`ampere_mesh_draw.rs`, `mesh_emulation.rs`), `HMMA` Tensor Core lowering (`hmma_pass.rs`), MME2 macro interpreter, 64-bit BDA GPU page tables, and sparse virtual textures.
 - **Persistent Disk Caches**: Both translated SPIR-V shader caches and Vulkan driver `VkPipelineCache` (`vulkan_pso.bin`) persist automatically per Title ID.
 
 ### OpenGL & Null Backends
@@ -24,11 +25,11 @@ Built directly on `ash` + `gpu-allocator` with modern zero-stutter Vulkan extens
 ## CPU JIT & PPTC (`armeilleure`)
 
 - **Two-Tier Cranelift JIT**:
-  - **Tier-0 (Fast Cold Boot)**: Compact 64-instruction units with single-block register promotion compile in microseconds for fast Time-to-First-Frame (TTFF).
-  - **Tier-1 (Optimizing Hot Code)**: Functions crossing the 512-hit threshold promote asynchronously on background workers with full SSA optimization and Ion register allocation (yielding automatically while cold Tier-0 compiles are active).
-- **Lock-Free `FastJitTable`**: Direct O(1) flat atomic dispatch table for 64-bit guest code (zero lock contention on hot loops).
-- **Zero-Cost Default FPCR Sync**: Fast-paths standard IEEE-754 guest FPCR (`RN`, no FTZ) on x86_64 with zero MXCSR helper calls or register spills while preserving bit-exact ARM64 rounding/FTZ semantics whenever guest `MSR FPCR` selects non-default modes.
-- **Persistent Translated Code Cache (PPTC)**: ASLR-independent host-relative calls allow compiled native code (`pptc.bin`) to reload directly across runs in tens of milliseconds.
+  - **Tier-0 (Fast Cold Boot)**: Compact instruction units with single-block register promotion compile in microseconds for fast Time-to-First-Frame (TTFF).
+  - **Tier-1 (Optimizing Hot Code)**: Hot functions promote asynchronously on background workers with full SSA optimization and Ion register allocation (yielding automatically while cold Tier-0 compiles are active).
+- **Direct `CallConv::Tail` Chaining & Lock-Free `FastJitTable`**: Direct O(1) flat atomic dispatch table for 64-bit/32-bit guest code with zero lock contention on hot loops.
+- **Zero-Cost Default FPCR Sync**: Fast-paths standard IEEE-754 guest FPCR (`RN`, no FTZ) on x86_64 with zero MXCSR helper calls while preserving bit-exact ARM64/ARM32 rounding/FTZ semantics whenever non-default modes are selected.
+- **Per-Image-Version PPTC (`RYUPPTC6`)**: Versioned on-disk caches (`pptc_<image_fp>.bin`) with dirty-skip and merge-on-save reload compiled native code across runs in milliseconds.
 
 ---
 
@@ -36,9 +37,9 @@ Built directly on `ash` + `gpu-allocator` with modern zero-stutter Vulkan extens
 
 | Profile | Backend | Res Scale | Scaling Filter | AA | VRAM Mode | DRAM |
 |---|---|---|---|---|---|---|
-| **Integrated GPU (Intel Iris Xe / AMD Radeon iGPU)** | Vulkan | `1×` (1080p Docked) | Bilinear or FSR | None / FXAA | `Balanced` | `4 GiB` (or `8 GiB` for heavy titles) |
-| **Mid-Range Discrete GPU (RTX 3060 / RX 6700 XT)** | Vulkan | `2×` (2160p) | AMD FSR | FXAA / SMAA | `Balanced` | `8 GiB` |
-| **High-End GPU (RTX 4080+ / RX 7900 XTX)** | Vulkan | `3×`–`4×` | AMD FSR | SMAA + 16× AF | `Conservative` | `8 GiB` |
+| **Integrated GPU (Intel Iris Xe / AMD Radeon iGPU)** | Vulkan | `1×` (1080p Docked) | Bilinear or FSR | None / FXAA | `Balanced` | `4 GiB` (or `8 GiB` / `12 GiB` for Switch 2) |
+| **Mid-Range Discrete GPU (RTX 3060 / RX 6700 XT)** | Vulkan | `2×` (2160p) | AMD FSR | FXAA / SMAA | `Balanced` | `8 GiB` / `12 GiB` |
+| **High-End GPU (RTX 4080+ / RX 7900 XTX)** | Vulkan | `3×`–`4×` | AMD FSR | SMAA + 16× AF | `Conservative` | `12 GiB` |
 | **Low-VRAM 4 GiB GPU** | Vulkan | `1×` (720p Handheld) | AMD FSR | None | `Aggressive` + ASTC Recompression | `4 GiB` |
 
 ---

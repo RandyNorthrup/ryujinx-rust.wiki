@@ -4,9 +4,9 @@
   <img src="images/banner.png" alt="SwitchEmu Banner" width="760" />
 </p>
 
-This guide walks through installing or building **SwitchEmu (`ryujinx-rust`)**, installing your legally dumped Nintendo Switch keys and firmware, and launching your first title.
+This guide walks through installing or building **SwitchEmu (`ryujinx-rust` `v0.3.0`)**, installing your legally dumped Nintendo Switch / Switch 2 keys and firmware, and launching your first title in Desktop Mode or Switch 2 Big Picture Mode.
 
-> **Legal Notice:** SwitchEmu contains zero copyrighted Nintendo code, firmware, cryptographic keys, or game files. You must dump `prod.keys`, `title.keys`, system firmware, and game titles from your own Nintendo Switch hardware.
+> **Legal Notice:** SwitchEmu contains zero copyrighted Nintendo code, firmware, cryptographic keys, or game files. You must dump `prod.keys`, `title.keys`, system firmware, and game titles from your own Nintendo Switch / Switch 2 hardware.
 
 ---
 
@@ -17,8 +17,8 @@ This guide walks through installing or building **SwitchEmu (`ryujinx-rust`)**, 
 | **Operating System** | Windows 10/11 (64-bit), Linux x86_64 (glibc 2.31+) | Windows 11 64-bit / Ubuntu 24.04 LTS |
 | **CPU** | 64-bit x86_64 or AArch64 (4+ threads) | 8+ threads with AVX2 / NEON |
 | **GPU** | Vulkan 1.2+ or OpenGL 4.6+ | Vulkan 1.3+ with `VK_EXT_graphics_pipeline_library` (GPL) & `EDS1`/`EDS2` |
-| **RAM** | 8 GiB | 16 GiB+ |
-| **Rust Toolchain (source build)** | Rust 1.85.0+ (Edition 2024) | Latest stable Rust |
+| **RAM** | 8 GiB | 16 GiB+ (recommended for Switch 2 titles) |
+| **Rust Toolchain (source build)** | Rust 1.89.0+ (Edition 2024) | Latest stable Rust |
 
 ---
 
@@ -56,7 +56,7 @@ sudo apt-get install -y \
 ### Windows Prerequisites
 
 - Visual Studio Build Tools 2022+ (Desktop development with C++)
-- LLVM/Clang (`LIBCLANG_PATH`), CMake, Ninja, `pkg-config`, and Vulkan SDK (or Vulkan-capable GPU driver)
+- LLVM/Clang (`LIBCLANG_PATH`), CMake, Ninja, `pkg-config`, `vcpkg` (`opus`, `zstd`, `pkgconf`), FFmpeg 8.1 LGPL shared libs, and Vulkan SDK (or Vulkan-capable GPU driver)
 - Rust toolchain (`rustup` targeting `x86_64-pc-windows-msvc`)
 
 ### Clone & Build
@@ -81,22 +81,28 @@ Compiled release binaries are written to:
 
 ## Installing Keys & Firmware
 
-### Via Desktop GUI (Recommended)
+### Via Desktop GUI or Big Picture Mode (Recommended)
 
-1. Launch `./target/release/ryujinx-rust` with no arguments to open the `iced` desktop shell.
+1. Launch `./target/release/ryujinx-rust` (Desktop Mode) or `./target/release/ryujinx-rust --big-picture` (Switch 2 Big Picture Mode).
 2. Open **Settings → System** (or **Profiles → External Emulator Sync** to one-click import keys, firmware, and saves from an existing Ryujinx/Yuzu/Eden/Citron/Sudachi install).
-3. Click **Install Keys (`prod.keys`)** and select your dumped `prod.keys` (and `title.keys` if present).
-4. Click **Install Firmware (ZIP)** or **Install Firmware (Directory)** and select your matching Switch firmware archive (supports up to Firmware **23.6.0+**).
-5. Open **Library → Add Folder** and point SwitchEmu at your `.nsp`, `.xci`, `.nsz`, or `.nro` directory.
+3. Click **Install Keys (`prod.keys`)** and select your dumped Switch 1 / Switch 2 `prod.keys` (and `title.keys` if present).
+4. Click **Install Firmware (ZIP)** or **Install Firmware (Directory)** and select your matching Switch 1 (up to **23.6.0+**) or Switch 2 (`Ounce`) firmware archive.
+5. Open **Library → Add Folder** and point SwitchEmu at your `.nsp`, `.xci`, `.nsz`, `.nup`, or `.nro` directories.
 
 <p align="center">
-  <img src="images/gui-library.png" alt="SwitchEmu Desktop GUI Library View" width="760" />
+  <img src="images/big-picture-ui.jpg" alt="SwitchEmu v0.3.0 Switch 2 Big Picture Mode" width="760" />
 </p>
 
 ### Via CLI Flags
 
 ```bash
-# Launch a title directly with explicit keys, firmware, and update NSP
+# Launch Switch 2 Big Picture Mode
+./target/release/ryujinx-rust --big-picture
+
+# Verify ROM / NCA container integrity before launching
+./target/release/ryujinx-rust --verify-rom /path/to/game.nsp
+
+# Boot a Switch 1 or Switch 2 (.nup) title directly with explicit keys/firmware/update
 ./target/release/ryujinx-rust \
   --keys /path/to/keys \
   --firmware /path/to/firmware \
@@ -110,14 +116,14 @@ Compiled release binaries are written to:
 <data-dir>/
 ├── Config.json                 # Global emulator configuration
 ├── system/
-│   ├── prod.keys               # Console cryptographic keys
+│   ├── prod.keys               # Console cryptographic keys (Switch 1 & Switch 2)
 │   ├── title.keys              # Optional title keys
 │   ├── Profiles.json           # Switch user profiles
 │   └── fw_boot_cache.bin       # Fast-boot firmware cache
 ├── bis/system/Contents/        # Installed Horizon OS firmware NCAs
 ├── bis/user/save/              # Switch save data (per-title)
 ├── games/<title_id>/
-│   ├── cache/cpu/pptc.bin      # Native AArch64 PPTC JIT cache
+│   ├── cache/cpu/pptc_*.bin    # Versioned native AArch64 PPTC JIT caches
 │   ├── cache/shader/           # Persistent Vulkan PSO & SPIR-V caches
 │   ├── mods/                   # Atmosphère ExeFS IPS & LayeredFS mods
 │   └── cheats/                 # Atmosphère cheats & PCHTXT patches

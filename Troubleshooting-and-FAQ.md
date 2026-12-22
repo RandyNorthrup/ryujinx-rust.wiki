@@ -4,14 +4,28 @@
 
 ## Frequently Asked Questions
 
-### Where do I get `prod.keys`, firmware, or Switch ROMs?
-SwitchEmu is an open-source, clean-room emulator and does **not** distribute copyrighted keys, firmware, or games. Dump them legally from your own Nintendo Switch hardware using standard homebrew dumping tools (e.g., Lockpick_RCM, TegraExplorer, nxdumptool).
+### Where do I get `prod.keys`, firmware, or Switch / Switch 2 ROMs?
+SwitchEmu is an open-source, clean-room emulator and does **not** distribute copyrighted keys, firmware, or games. Dump them legally from your own Nintendo Switch / Switch 2 hardware using standard homebrew dumping tools.
 
-### Which firmware and key versions are supported?
-SwitchEmu supports Switch system firmware and matching keysets up through **Firmware 23.6.0 / Keys 23.5.0+** (including shared fonts, timezones, Mii data, and HOS services). Always use a `prod.keys` file that matches or exceeds the key generation of your installed firmware and game updates.
+### Which firmware, key versions, and formats are supported?
+SwitchEmu `v0.3.0` supports:
+- **Nintendo Switch 1 (`NX`)**: `.nsp`, `.xci`, `.nsz`/`.ncz`, `.nro`, BKTR updates, and DLC up through **Firmware 23.6.0 / Keys 23.5.0+**.
+- **Nintendo Switch 2 (`Ounce`)**: `.nup` and `zbic` compressed packages with Switch 2 firmware & matching keyset derivation (symmetric Switch 1/2 fallback in the default data directory).
+
+### How can I check if a ROM dump is valid or corrupted?
+Run SwitchEmu's built-in container/NCA integrity verifier before launching:
+```bash
+./target/release/ryujinx-rust --verify-rom /path/to/game.nsp
+```
+
+### Does SwitchEmu support Switch 2 Big Picture Mode and Joy-Con 2 Optical Mouse?
+Yes! Launch `./target/release/ryujinx-rust --big-picture` (or press **`F11`** in the launcher) for the controller-first Switch 2 HOME interface, and press **`F12`** in-game to toggle **Joy-Con 2 Optical Mouse Mode**.
+
+### Where can I check game compatibility or submit a test report?
+Visit our live Compatibility Portal at **[https://compat.switchemu.dev](https://compat.switchemu.dev)** (**119 / 119 verified titles**), or click **RPT** in Switch 2 Big Picture Mode to submit a privacy-sanitized report directly from the emulator.
 
 ### Does SwitchEmu support updates (BKTR), DLC, mods, and cheats?
-Yes! In the desktop GUI, select any title → **Properties** to attach `.nsp` updates (BKTR), add DLC `.nsp` packages, install Atmosphere ExeFS IPS / LayeredFS `.zip` mods, and load Atmosphère `.txt` / `.pchtxt` cheats. Press **`F2`** during gameplay to hot-reload cheats live.
+Yes! In the desktop GUI, select any title → **Properties** to attach `.nsp` updates (BKTR), add DLC `.nsp` packages, install Atmosphère ExeFS IPS / LayeredFS `.zip` mods, and load Atmosphère `.txt` / `.pchtxt` cheats. Press **`F2`** during gameplay to hot-reload cheats live.
 
 ### Can I migrate saves from Ryujinx, Yuzu, Eden, Citron, or Sudachi?
 Yes! Open **Profiles → External Emulator Sync** to detect existing installs and import keys, firmware, and per-title saves with one click, or back up/restore any title's save folder as a ZIP archive under **Content → Properties**.
@@ -26,7 +40,7 @@ Yes! Open **Profiles → External Emulator Sync** to detect existing installs an
 - Ensure `prod.keys` is not empty and matches your firmware's master key generation.
 
 ### Black screen or slow first boot on a new game
-- First launch compiles the title's guest AArch64 blocks into the native PPTC cache (`pptc.bin`) and Maxwell shaders into `vulkan_pso.bin`. Subsequent warm launches reload both caches in milliseconds.
+- First launch compiles the title's guest AArch64 blocks into the native PPTC cache (`pptc_<fp>.bin`) and Maxwell/Ampere shaders into `vulkan_pso.bin`. Subsequent warm launches reload both caches in milliseconds.
 - Verify your GPU driver is up to date (Vulkan 1.2+ required for the Vulkan backend; Intel Arc/Iris Xe, NVIDIA GeForce, and AMD Radeon drivers all support `VK_EXT_graphics_pipeline_library`).
 
 ### Corrupted PPTC or shader cache after a major update

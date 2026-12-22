@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="images/banner.png" alt="SwitchEmu — Rust Nintendo Switch Emulator" width="100%" />
+  <img src="images/banner.png" alt="SwitchEmu — Rust Nintendo Switch &amp; Switch 2 Emulator" width="100%" />
 </p>
 
 Welcome to the official **SwitchEmu (`ryujinx-rust`)** Wiki!
 
-**SwitchEmu** is a high-performance, full-stack Nintendo Switch emulator written in Rust (31 workspace crates, Rust Edition 2024), combining our **ARMeilleure** AArch64/AArch32 Cranelift JIT, **Maxwell GPU + 100%-certified SPIR-V/GLSL shader translator**, modern **Vulkan (`GPL` + `EDS1`/`EDS2` + `VK_EXT_conditional_rendering`) & OpenGL 4.6** backends, **Horizon OS kernel & 115 HOS services** (up to Firmware 23.6.0), and a native **`iced` 0.14** desktop interface.
+**SwitchEmu `v0.3.0`** is a high-performance, full-stack **Nintendo Switch & Nintendo Switch 2 (`Ounce` / Tegra T239)** emulator written from the ground up in Rust (31 workspace crates, Rust Edition 2024), combining our **ARMeilleure** AArch64/AArch32 Cranelift JIT, **Maxwell & Ampere (`SM_86`) GPU + SPIR-V/GLSL shader translator** (20,732/20,732 retail shaders), modern **Vulkan (`GPL` + `EDS1`/`EDS2` + `VK_EXT_conditional_rendering` + cross-frame persistent descriptors) & OpenGL 4.6** backends, **Horizon OS kernel & 115+ HOS services** (Switch 1 Firmware 23.6.0 & Switch 2 Ounce Firmware), a native **`iced` 0.14** desktop interface + **Switch 2 Big Picture Mode (`--big-picture`)**, and our live edge-hosted **[Compatibility Portal](https://compat.switchemu.dev)** (**119 / 119 verified titles**).
 
 ---
 
@@ -12,27 +12,37 @@ Welcome to the official **SwitchEmu (`ryujinx-rust`)** Wiki!
 
 | Guide | What You'll Find |
 |---|---|
-| **[Getting Started](Getting-Started)** | System requirements, downloading verified releases, building from source (Linux/Windows), installing keys & firmware |
-| **[User Guide & Controls](User-Guide-and-Controls)** | Desktop GUI walkthrough, Updates/DLC/Mods/Cheats, save backup & external emulator import, live hotkeys (`F1`–`F11`) |
-| **[Graphics & Performance Tuning](Graphics-and-Performance-Tuning)** | Vulkan GPL/EDS1/2/Conditional Rendering, resolution scaling, FSR/FXAA/SMAA, PPTC JIT cache, VSync modes & hardware presets |
-| **[Architecture & Crates](Architecture-and-Crates)** | 31-crate workspace topology, Mermaid system diagram, shader compiler corpus verification |
-| **[Compatibility & Benchmarks](Compatibility-and-Benchmarks)** | Certified `v0.2.2` **live 3D in-game under stress** benchmarks, head-to-head vs Ryubing Canary 1.4.8, 99/99 verified library & live gameplay gallery |
-| **[Security, Compliance & Mirrors](Security-Compliance-and-Mirrors)** | OpenSSF Best Practices (`#18269`), CodeQL, Scorecard, ASan/Coverage, Sigstore provenance & 3-provider Git/Wiki/Release mirrors |
-| **[Troubleshooting & FAQ](Troubleshooting-and-FAQ)** | Keys/firmware matching, cache purging, driver tips & bug-report log collection |
+| **[Getting Started](Getting-Started)** | System requirements, verified Linux/Windows releases, building from source, Switch 1/2 keys & firmware, `--big-picture` & `--verify-rom` |
+| **[User Guide & Controls](User-Guide-and-Controls)** | Switch 2 Big Picture Mode, Desktop GUI, Updates/DLC/Mods/Cheats, save migration, Joy-Con 2 Optical Mouse (`F12`), hotkeys (`F1`–`F12`) & Compatibility Reporter |
+| **[Graphics & Performance Tuning](Graphics-and-Performance-Tuning)** | Vulkan GPL/EDS1/2/Conditional Rendering, cross-frame persistent descriptors (`0.33` allocs/f), Ampere Mesh/`HMMA`/BDA/Sparse textures, FSR/AA, PPTC & presets |
+| **[Architecture & Crates](Architecture-and-Crates)** | 31-crate workspace topology, Mermaid system diagram, Maxwell + Ampere shader compiler verification & live Compat Portal architecture |
+| **[Compatibility & Benchmarks](Compatibility-and-Benchmarks)** | Certified `v0.3.0` **live 3D in-game under stress** benchmarks, head-to-head vs Ryubing Canary 1.4.8, **119 / 119 verified library (`102 S1 + 17 S2`)** & live 3D gallery |
+| **[Security, Compliance & Mirrors](Security-Compliance-and-Mirrors)** | OpenSSF Best Practices (`#18269`), CodeQL, Scorecard, ASan/Coverage, Sigstore provenance, Compat Portal & 3-provider Git/Wiki/Release mirrors |
+| **[Troubleshooting & FAQ](Troubleshooting-and-FAQ)** | Switch 1/2 keys & firmware matching, `--verify-rom`, cache purging, driver tips & bug-report log collection |
 
 ---
 
-## Live Screenshots (`v0.2.2` — Zero Title-Screen Policy)
+## Live Screenshots (`v0.3.0` — Zero Title-Screen Policy)
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="images/gui-library.png" alt="SwitchEmu Desktop Library" width="100%" /><br/>
-      <sub><strong>Desktop Library</strong> — Real Switch box art, badges &amp; retro SE branding</sub>
+      <img src="images/big-picture-ui.jpg" alt="SwitchEmu v0.3.0 Switch 2 Big Picture Mode" width="100%" /><br/>
+      <sub><strong>Switch 2 Big Picture Mode (<code>--big-picture</code>)</strong> — Controller-first HOME carousel, S1/S2 dock &amp; overlays</sub>
     </td>
     <td width="50%" align="center">
-      <img src="images/gui-about.png" alt="SwitchEmu Profiles and About" width="100%" /><br/>
-      <sub><strong>Profiles, Sync &amp; About</strong> — Virtual Amiibo, external save sync &amp; diagnostics</sub>
+      <img src="images/compat-portal.jpg" alt="SwitchEmu Live Compatibility Portal" width="100%" /><br/>
+      <sub><strong>Live Compatibility Portal (<a href="https://compat.switchemu.dev">compat.switchemu.dev</a>)</strong> — 119/119 verified titles &amp; community telemetry</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="images/s2-oot.jpg" alt="The Legend of Zelda: Ocarina of Time (Switch 2)" width="100%" /><br/>
+      <sub><strong>Zelda: Ocarina of Time (Switch 2)</strong> — Ampere T239 1440p Vulkan PBR</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="images/s2-mk-world.jpg" alt="Mario Kart World (Switch 2)" width="100%" /><br/>
+      <sub><strong>Mario Kart World (Switch 2)</strong> — 24-racer Mario Bros. Circuit</sub>
     </td>
   </tr>
   <tr>
@@ -41,28 +51,19 @@ Welcome to the official **SwitchEmu (`ryujinx-rust`)** Wiki!
       <sub><strong>Hades</strong> — 59.84 FPS Sw • <strong>144.08 FPS</strong> Unb (2.40× Switch HW)</sub>
     </td>
     <td width="50%" align="center">
-      <img src="images/game-metroid.jpg" alt="Metroid Prime Remastered — 1st-Person Visor Combat" width="100%" /><br/>
-      <sub><strong>Metroid Prime Remastered</strong> — <strong>59.86 FPS</strong> Sw (2.50 ms jit) • <strong>91.76 FPS</strong> Unb (1.53× HW)</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="images/game-witcher3.jpg" alt="The Witcher 3 Complete — Live Velen Mounted Combat" width="100%" /><br/>
-      <sub><strong>The Witcher 3 Complete</strong> — 28.81 FPS Sw • <strong>40.21 FPS</strong> Unb (1.34× HW)</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="images/game-mk8d.jpg" alt="Mario Kart 8 Deluxe — Live 12-Kart Stadium Race" width="100%" /><br/>
-      <sub><strong>Mario Kart 8 Deluxe</strong> — 53.63 FPS Sw • <strong>69.70 FPS</strong> Unb (<strong>1.16× HW</strong>, AArch32)</sub>
+      <img src="images/game-lego-sw.jpg" alt="LEGO Star Wars: The Skywalker Saga" width="100%" /><br/>
+      <sub><strong>LEGO Star Wars: Skywalker Saga</strong> — Locked <strong>30.00 FPS</strong> (<strong>0.061 ms</strong> jit, 8,010 frames)</sub>
     </td>
   </tr>
 </table>
 
 ---
 
-## Official Mirrors
+## Official Mirrors & Live Services
 
 This Wiki and every Release are automatically mirrored between GitHub, our self-hosted Forgejo instance, and Cloudflare Artifacts so documentation and binaries stay online with zero single points of failure:
 
+- **Compatibility Portal**: https://compat.switchemu.dev
 - **Website**: https://switchemu.dev
 - **GitHub**: https://github.com/RandyNorthrup/ryujinx-rust ([Wiki](https://github.com/RandyNorthrup/ryujinx-rust/wiki) · [Releases](https://github.com/RandyNorthrup/ryujinx-rust/releases))
 - **Self-Hosted Forgejo**: https://git.switchemu.dev/RandyNorthrup/ryujinx-rust ([Wiki](https://git.switchemu.dev/RandyNorthrup/ryujinx-rust/wiki) · [Releases](https://git.switchemu.dev/RandyNorthrup/ryujinx-rust/releases))

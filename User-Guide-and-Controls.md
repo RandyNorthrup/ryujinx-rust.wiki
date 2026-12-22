@@ -1,14 +1,27 @@
 # User Guide & Controls
 
-SwitchEmu includes a native `iced` 0.14 desktop shell for library management and a `winit` hardware-accelerated presentation window for live gameplay.
+SwitchEmu includes both a controller-first **Switch 2 Big Picture Mode (`--big-picture`)** and a classic `iced` 0.14 **Desktop Shell**, plus a `winit` hardware-accelerated presentation window for live Switch 1 & Switch 2 gameplay.
+
+---
+
+## Switch 2 Big Picture Mode (`--big-picture` / `F11`)
+
+Launch directly into 10-foot couch/handheld mode with `./ryujinx-rust --big-picture` or switch seamlessly between Desktop Mode and Big Picture Mode at any time:
+- **Authentic Switch 2 Dark & Light HOME Shell**: Rounded cover-art tile carousel with glowing electric cyan / coral-red active focus ring, floating title headline, Switch 1 / Switch 2 / Format / Version badges, and circular bottom dock (`ALL`, `S2`, `S1`, `FAV`, `DB`, `RPT`, `SET`, `PAD`, `UPD`, `WIN`).
+- **100% Controller & Keyboard Navigable**: Edge-detected D-Pad and analog-stick repeat (`A` Launch, `B` Back/Desktop, `+` Game Options, `Y` Quick Settings, `L`/`R` Filter Tabs) via `gilrs` gamepads or keyboard — zero mouse required.
+- **Built-In Compatibility Reporting (`RPT` Dock Icon)**: Submit privacy-sanitized compatibility reports (strips usernames, host paths, and keys) directly to **[https://compat.switchemu.dev](https://compat.switchemu.dev)**.
+
+<p align="center">
+  <img src="images/big-picture-ui.jpg" alt="SwitchEmu v0.3.0 Switch 2 Big Picture Mode" width="760" />
+</p>
 
 ---
 
 ## Desktop GUI Overview
 
 ### 1. Game Library (Grid & List Views)
-- Decodes real Switch Control-NCA and homebrew NRO cover art automatically; titles without embedded artwork display the retro **SE** emblem.
-- Search instantly by **title name, publisher, or 16-digit Title ID**, filter by format (`NSP`, `XCI`, `NSZ`, `NRO`), toggle **Favorites**, and switch between **Grid** and **List** views.
+- Decodes real Switch 1 Control-NCA, Switch 2 `.nup`, and homebrew NRO cover art automatically; titles without embedded artwork display the retro **SE** emblem.
+- Search instantly by **title name, publisher, or 16-digit Title ID**, filter by console family (`Switch 1`, `Switch 2`) or format (`NSP`, `XCI`, `NSZ`, `NUP`, `NRO`), toggle **Favorites**, and switch between **Grid** and **List** views.
 - Status badges indicate attached `+UPDATE` (BKTR), `+DLC`, `+MOD`, and per-game custom profiles at a glance.
 
 <p align="center">
@@ -18,7 +31,7 @@ SwitchEmu includes a native `iced` 0.14 desktop shell for library management and
 ### 2. Settings (7 Tabs)
 Configure every subsystem live and persist to `Config.json`:
 - **General**: Game directories, dark/light theme, UI locale (all **20 Switch/Ryujinx locales**, 996 keys, including RTL support), Discord Rich Presence.
-- **System**: Docked (1080p) vs Handheld (720p), DRAM expansion (`4 GiB` / `6 GiB` / `8 GiB` / `12 GiB`), system region/language/timezone, RTC clock offset, one-click Keys & Firmware installers.
+- **System**: Docked (1080p / 1440p S2) vs Handheld (720p), DRAM expansion (`4 GiB` / `6 GiB` / `8 GiB` / `12 GiB`), system region/language/timezone, RTC clock offset, one-click Keys & Firmware installers.
 - **CPU**: PPTC native code cache toggle, memory mode, background Tier-1 optimization.
 - **Graphics**: Vulkan / OpenGL backend selector, VSync mode (`Switch`, `Unbounded`, `Custom Hz`), resolution scale (`0.5×` to `4×` + custom), aspect ratio, scaling filter (`Bilinear`, `Nearest`, `AMD FSR`), anti-aliasing (`None`, `FXAA`, `SMAA`), anisotropic filtering (`Auto`, `2×`–`16×`), VRAM usage mode (`Aggressive`, `Balanced`, `Conservative`), shader cache, MacroHLE, ASTC recompression, and live performance HUD.
 - **Audio**: Output device selector (`cpal` native audio + time-stretching), master volume slider.
@@ -32,13 +45,13 @@ Configure every subsystem live and persist to `Config.json`:
 ### 3. Content, Mods, Cheats & Per-Game Profiles
 Select any title and click **Properties** to manage:
 - **Updates (BKTR `.nsp`)** and **DLC (`.nsp`)** packages per title.
-- **Mods**: Install `.zip` Atmosphere/Ryujinx ExeFS IPS or LayeredFS mods and toggle them individually.
+- **Mods**: Install `.zip` Atmosphère/Ryujinx ExeFS IPS or LayeredFS mods and toggle them individually.
 - **Cheats**: Load Atmosphère `cheats/<build_id>.txt` and `.pchtxt` patches (with live `F2` hot-reload in-game).
 - **Save Manager**: One-click ZIP backup, restore, delete, and direct save migration from existing Ryujinx, Yuzu, Eden, Citron, or Sudachi installations.
 - **Per-Game Overrides**: Override backend, resolution scale, VSync, DRAM size, VRAM mode, shader cache, PPTC, and HUD per Title ID.
 
 ### 4. Profiles, Virtual Amiibo & About
-Manage Switch user profiles, load `.bin` or virtual `.json` Amiibo tags, sync keys/firmware/saves from external emulators, and inspect version & build diagnostics.
+Manage Switch user profiles, load `.bin` or virtual `.json` Amiibo tags, sync keys/firmware/saves from external emulators, verify ROM integrity (`--verify-rom`), and inspect version & build diagnostics.
 
 <p align="center">
   <img src="images/gui-about.png" alt="SwitchEmu Profiles and About Panel" width="760" />
@@ -59,7 +72,8 @@ Manage Switch user profiles, load `.bin` or virtual `.json` Amiibo tags, sync ke
 | **`F8`** | Save lossless PNG screenshot to `<data-dir>/screenshots/` |
 | **`F9`** | Hot-toggle Docked (1080p) ↔ Handheld (720p) mode |
 | **`F10`** | Mute / Unmute audio |
-| **`F11`** | Toggle Borderless Fullscreen |
+| **`F11`** | Toggle Borderless Fullscreen (or Desktop ↔ Big Picture Mode in the launcher) |
+| **`F12`** | Toggle **Joy-Con 2 Optical Mouse Mode** (maps desktop mouse directly to Switch 2 HID mouse input) |
 | **`Ctrl + R`** | Soft-reset current title |
 
 ---
@@ -67,5 +81,6 @@ Manage Switch user profiles, load `.bin` or virtual `.json` Amiibo tags, sync ke
 ## Controller & Keyboard Mapping
 
 - **Gamepads (Players 1–8)**: Automatic live detection via `gilrs` (Xbox, DualSense/DualShock, Switch Pro Controller, 8BitDo, Steam Deck, Generic XInput/HID), plus DSU/SDL3 motion support.
+- **Joy-Con 2 Optical Mouse (`F12`)**: Native Switch 2 optical mouse pointer & click emulation for Switch 2 titles supporting Joy-Con 2 mouse input.
 - **Touchscreen**: Left-click and drag directly inside the gameplay window to interact with Switch touchscreen UIs (scaled to `1280×720` handheld coordinates).
 - **Default Keyboard (Player 1 Pro Controller)**: Configurable in **Input** tab with interactive key capture.
