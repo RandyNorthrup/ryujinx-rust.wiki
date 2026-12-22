@@ -46,5 +46,12 @@ Yes! Open **Profiles → External Emulator Sync** to detect existing installs an
 ### Corrupted PPTC or shader cache after a major update
 - Open **Library → Properties** for the affected title and click **Purge PPTC Cache** or **Purge Shader Cache**, or purge globally under **Settings → CPU / Graphics**.
 
-### Collecting Logs for Bug Reports
-Run SwitchEmu from a terminal with `RUST_LOG=info` (or `RUST_LOG=ryujinx_hle=debug`) and attach the log along with your OS, GPU driver version, firmware version, and Title ID when opening an issue on [GitHub Issues](https://github.com/RandyNorthrup/ryujinx-rust/issues/new/choose).
+### Submitting Bug Reports & Crash / App Dumps
+SwitchEmu makes sending crash and diagnostic dumps effortless and privacy-safe (automatically stripping usernames, local paths, `prod.keys`/`title.keys`, firmware, ROMs, and saves):
+- **In-App (Fastest)**: Open **SwitchEmu → Support** (or `BUG` in Big Picture Mode), click **Upload Dump & Get Ref ID**, and then click **File Issue on GitHub (Pre-filled)** — or click **Export Dump Bundle (`.zip`)** to attach manually.
+- **From CLI**:
+  ```bash
+  ./target/release/ryujinx-rust --export-dump
+  ./target/release/ryujinx-rust --upload-dump
+  ```
+- **Live Community Triage**: Join our **[SwitchEmu Discord Community](https://discord.gg/UJwzDaa5aY)** and share your `DUMP-...` reference ID or `.zip` bundle in `#bug-reports` or `#crash-dumps`, or open an issue on [GitHub Issues](https://github.com/RandyNorthrup/ryujinx-rust/issues/new/choose).

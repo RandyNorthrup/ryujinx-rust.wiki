@@ -7,9 +7,9 @@ SwitchEmu includes both a controller-first **Switch 2 Big Picture Mode (`--big-p
 ## Switch 2 Big Picture Mode (`--big-picture` / `F11`)
 
 Launch directly into 10-foot couch/handheld mode with `./ryujinx-rust --big-picture` or switch seamlessly between Desktop Mode and Big Picture Mode at any time:
-- **Authentic Switch 2 Dark & Light HOME Shell**: Rounded cover-art tile carousel with glowing electric cyan / coral-red active focus ring, floating title headline, Switch 1 / Switch 2 / Format / Version badges, and circular bottom dock (`ALL`, `S2`, `S1`, `FAV`, `DB`, `RPT`, `SET`, `PAD`, `UPD`, `WIN`).
+- **Authentic Switch 2 Dark & Light HOME Shell**: Rounded cover-art tile carousel with glowing electric cyan / coral-red active focus ring, floating title headline, Switch 1 / Switch 2 / Format / Version badges, and circular bottom dock (`ALL`, `S2`, `S1`, `FAV`, `DB`, `RPT`, `BUG`, `DSC`, `SET`, `PAD`, `UPD`, `WIN`).
 - **100% Controller & Keyboard Navigable**: Edge-detected D-Pad and analog-stick repeat (`A` Launch, `B` Back/Desktop, `+` Game Options, `Y` Quick Settings, `L`/`R` Filter Tabs) via `gilrs` gamepads or keyboard — zero mouse required.
-- **Built-In Compatibility Reporting (`RPT` Dock Icon)**: Submit privacy-sanitized compatibility reports (strips usernames, host paths, and keys) directly to **[https://compat.switchemu.dev](https://compat.switchemu.dev)**.
+- **Built-In Compatibility, Bug & Crash Dump Reporting (`RPT` / `BUG` / `DSC` Dock Icons)**: Submit privacy-sanitized compatibility reports, upload crash/diagnostic dumps with a shareable `DUMP-...` reference ID, file pre-filled GitHub issues, or jump into our **[Discord Community](https://discord.gg/UJwzDaa5aY)** straight from the emulator.
 
 <p align="center">
   <img src="images/big-picture-ui.jpg" alt="SwitchEmu v0.3.0 Switch 2 Big Picture Mode" width="760" />
@@ -56,6 +56,14 @@ Manage Switch user profiles, load `.bin` or virtual `.json` Amiibo tags, sync ke
 <p align="center">
   <img src="images/gui-about.png" alt="SwitchEmu Profiles and About Panel" width="760" />
 </p>
+
+### 5. Support Tab — Bug Reports, Crash / App Dumps & Discord Community
+Open the **Support** tab in the top navigation bar (or click **Report Bug / Dump** on any game's Properties page, or click the auto-detected **Crash Recovery Banner** after a panic):
+- **Automatic Crash Dump Capture**: Any panic automatically writes a privacy-sanitized crash dump (`<data-dir>/crash_dumps/crash_*.json`) containing the backtrace, active Title ID/backend, and recent log tail — zero keys, ROMs, usernames, or local paths.
+- **Upload Dump & Get Ref ID**: Uploads a sanitized diagnostic bundle directly to `https://compat.switchemu.dev/api/dumps` (30-day auto-expiry) and returns a shareable `DUMP-...` viewer URL.
+- **File Issue on GitHub (Pre-filled)**: Opens the matching GitHub Issue Form (`bug_report.yml`, `crash_dump.yml`, or `feature_request.yml`) with your Dump Reference ID, SwitchEmu version, OS/CPU/GPU, graphics backend, and summary pre-filled.
+- **Export Dump Bundle (`.zip`)**: Saves a local `switchemu_dump_*.zip` (containing `diagnostic_bundle.json`, `summary.txt`, `sanitized_config.json`, `recent_log.txt`, and `crash_backtrace.txt`) ready to drop into GitHub Issues or Discord `#crash-dumps`.
+- **Discord Community**: Click **Discord** in the top bar (or visit **[discord.gg/UJwzDaa5aY](https://discord.gg/UJwzDaa5aY)**) for live help and triage.
 
 ---
 

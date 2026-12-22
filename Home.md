@@ -63,6 +63,7 @@ Welcome to the official **SwitchEmu (`ryujinx-rust`)** Wiki!
 
 This Wiki and every Release are automatically mirrored between GitHub, our self-hosted Forgejo instance, and Cloudflare Artifacts so documentation and binaries stay online with zero single points of failure:
 
+- **Discord Community**: https://discord.gg/UJwzDaa5aY (`#support`, `#bug-reports`, `#crash-dumps`, `#switch-2-discussion`, `#development`)
 - **Compatibility Portal**: https://compat.switchemu.dev
 - **Website**: https://switchemu.dev
 - **GitHub**: https://github.com/RandyNorthrup/ryujinx-rust ([Wiki](https://github.com/RandyNorthrup/ryujinx-rust/wiki) · [Releases](https://github.com/RandyNorthrup/ryujinx-rust/releases))

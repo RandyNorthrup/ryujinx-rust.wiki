@@ -16,7 +16,9 @@
 ---
 
 **Project Links**
+- [Discord Community](https://discord.gg/UJwzDaa5aY)
 - [Compatibility Portal (compat.switchemu.dev)](https://compat.switchemu.dev)
+- [Report a Bug / Crash Dump](https://github.com/RandyNorthrup/ryujinx-rust/issues/new/choose)
 - [switchemu.dev](https://switchemu.dev)
 - [GitHub Repository](https://github.com/RandyNorthrup/ryujinx-rust)
 - [Self-Hosted Forgejo Mirror](https://git.switchemu.dev/RandyNorthrup/ryujinx-rust)
