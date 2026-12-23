@@ -4,7 +4,7 @@
 
 Welcome to the official **SwitchEmu (`ryujinx-rust`)** Wiki!
 
-**SwitchEmu `v0.3.0`** is a high-performance, full-stack **Nintendo Switch & Nintendo Switch 2 (`Ounce` / Tegra T239)** emulator written from the ground up in Rust (31 workspace crates, Rust Edition 2024), combining our **ARMeilleure** AArch64/AArch32 Cranelift JIT, **Maxwell & Ampere (`SM_86`) GPU + SPIR-V/GLSL shader translator** (20,732/20,732 retail shaders), modern **Vulkan (`GPL` + `EDS1`/`EDS2` + `VK_EXT_conditional_rendering` + cross-frame persistent descriptors) & OpenGL 4.6** backends, **Horizon OS kernel & 115+ HOS services** (Switch 1 Firmware 23.6.0 & Switch 2 Ounce Firmware), a native **`iced` 0.14** desktop interface + **Switch 2 Big Picture Mode (`--big-picture`)**, and our live edge-hosted **[Compatibility Portal](https://compat.switchemu.dev)** (**119 / 119 verified titles**).
+**SwitchEmu `v0.3.0`** is a high-performance, full-stack **Nintendo Switch & Nintendo Switch 2 (`Ounce` / Tegra T239)** emulator written from the ground up in Rust (31 workspace crates, Rust Edition 2024), combining our **ARMeilleure** AArch64/AArch32 Cranelift JIT, **Maxwell & Ampere (`SM_86`) GPU + SPIR-V/GLSL shader translator** (20,732/20,732 retail shaders), modern **Vulkan (`GPL` + `EDS1`/`EDS2` + `VK_EXT_conditional_rendering` + cross-frame persistent descriptors) & OpenGL 4.6** backends, **Horizon OS kernel & 115+ HOS services** (Switch 1 Firmware 23.6.0 & Switch 2 Ounce Firmware, automatic bundled `Patch` CNMT loading on revised retail XCI cartridges, real save `--import-save`/`--inspect-save`, Switch 1 & 2 `dmnt:cht` cheat archive), a native **`iced` 0.14** desktop interface + **Switch 2 Big Picture Mode (`--big-picture`)**, and our live edge-hosted **[Compatibility Portal](https://compat.switchemu.dev)** (**25,394-game catalog with official box art, honest Lichii tiers, 119 verified titles**).
 
 ---
 
@@ -32,17 +32,17 @@ Welcome to the official **SwitchEmu (`ryujinx-rust`)** Wiki!
     </td>
     <td width="50%" align="center">
       <img src="images/compat-portal.jpg" alt="SwitchEmu Live Compatibility Portal" width="100%" /><br/>
-      <sub><strong>Live Compatibility Portal (<a href="https://compat.switchemu.dev">compat.switchemu.dev</a>)</strong> — 119/119 verified titles &amp; community telemetry</sub>
+      <sub><strong>Live Compatibility Portal (<a href="https://compat.switchemu.dev">compat.switchemu.dev</a>)</strong> — 25,394-game catalog with official box art, honest Lichii tiers, 119 tested titles &amp; cheat archive</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="images/s2-oot.jpg" alt="The Legend of Zelda: Ocarina of Time (Switch 2)" width="100%" /><br/>
-      <sub><strong>Zelda: Ocarina of Time (Switch 2)</strong> — Ampere T239 1440p Vulkan PBR</sub>
+      <img src="images/s2-fast-fusion.jpg" alt="Fast Fusion (Switch 2)" width="100%" /><br/>
+      <sub><strong>Fast Fusion (Switch 2)</strong> — Live 1080p 455 MPH anti-gravity racing (deferred NaN fixed)</sub>
     </td>
     <td width="50%" align="center">
-      <img src="images/s2-mk-world.jpg" alt="Mario Kart World (Switch 2)" width="100%" /><br/>
-      <sub><strong>Mario Kart World (Switch 2)</strong> — 24-racer Mario Bros. Circuit</sub>
+      <img src="images/s2-splatoon-raiders.jpg" alt="Splatoon Raiders (Switch 2)" width="100%" /><br/>
+      <sub><strong>Splatoon Raiders (Switch 2)</strong> — Native 4K (<strong>56.4 FPS</strong> p50, sRGB→Linear fixed)</sub>
     </td>
   </tr>
   <tr>

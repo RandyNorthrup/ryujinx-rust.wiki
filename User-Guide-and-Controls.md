@@ -44,10 +44,11 @@ Configure every subsystem live and persist to `Config.json`:
 
 ### 3. Content, Mods, Cheats & Per-Game Profiles
 Select any title and click **Properties** to manage:
-- **Updates (BKTR `.nsp`)** and **DLC (`.nsp`)** packages per title.
+- **Updates (BKTR `.nsp`) & Bundled Retail Patches**: Layer external update `.nsp`/`.nsz` packages per title; revised retail gamecards (`Rev 1`–`Rev 9` `.xci`) and Super-XCIs/NSPs with bundled `Patch` CNMTs are detected and layered automatically.
+- **DLC (`.nsp`)** packages per title.
 - **Mods**: Install `.zip` Atmosphère/Ryujinx ExeFS IPS or LayeredFS mods and toggle them individually.
-- **Cheats**: Load Atmosphère `cheats/<build_id>.txt` and `.pchtxt` patches (with live `F2` hot-reload in-game).
-- **Save Manager**: One-click ZIP backup, restore, delete, and direct save migration from existing Ryujinx, Yuzu, Eden, Citron, or Sudachi installations.
+- **Cheats (Switch 1 & Switch 2 `dmnt:cht`)**: Load Atmosphère `cheats/<build_id>.txt` and `.pchtxt` patches (with live `F2` hot-reload and automatic byte restoration), or import the official curated **[SwitchEmu Cheat Archive](https://compat.switchemu.dev/downloads/switchemu-cheats-archive.zip)** covering all 17 Switch 2 + 17 Switch 1 flagships (`--import-cheats switchemu-cheats-archive.zip`).
+- **Save Manager & Inspector**: One-click ZIP backup, restore, delete, `--import-save` (auto-unwraps JKSV/EdiZon wrapper dirs & supports `--device-save`), `--inspect-save` container analyzer, and direct save migration from existing Ryujinx, Yuzu, Eden, Citron, or Sudachi installations.
 - **Per-Game Overrides**: Override backend, resolution scale, VSync, DRAM size, VRAM mode, shader cache, PPTC, and HUD per Title ID.
 
 ### 4. Profiles, Virtual Amiibo & About
