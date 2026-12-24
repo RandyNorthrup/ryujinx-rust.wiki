@@ -4,7 +4,7 @@
   <img src="images/banner.png" alt="SwitchEmu Banner" width="760" />
 </p>
 
-This guide walks through installing or building **SwitchEmu (`ryujinx-rust` `v0.3.0`)**, installing your legally dumped Nintendo Switch / Switch 2 keys and firmware, and launching your first title in Desktop Mode or Switch 2 Big Picture Mode.
+This guide walks through installing or building **SwitchEmu (`ryujinx-rust` `v0.4.0`)**, installing your legally dumped Nintendo Switch / Switch 2 keys and firmware, and launching your first title in Desktop Mode, Native 4K (`--native-4k`), or Switch 2 Big Picture Mode.
 
 > **Legal Notice:** SwitchEmu contains zero copyrighted Nintendo code, firmware, cryptographic keys, or game files. You must dump `prod.keys`, `title.keys`, system firmware, and game titles from your own Nintendo Switch / Switch 2 hardware.
 
@@ -98,6 +98,9 @@ Compiled release binaries are written to:
 ```bash
 # Launch Switch 2 Big Picture Mode
 ./target/release/ryujinx-rust --big-picture
+
+# Boot a Switch 1 or Switch 2 (.nup) title in true Native 4K (3840x2160) & 120 Hz pacing
+./target/release/ryujinx-rust --native-4k --vsync-mode custom --custom-refresh-rate 120 /path/to/game.nup
 
 # Verify ROM / NCA container integrity before launching
 ./target/release/ryujinx-rust --verify-rom /path/to/game.nsp

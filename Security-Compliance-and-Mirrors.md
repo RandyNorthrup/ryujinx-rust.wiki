@@ -27,9 +27,9 @@ All GitHub Actions workflows use **SHA-pinned action commits** and **least-privi
    - `cargo fmt --all --check`
    - `cargo clippy --workspace --all-targets` (`#![deny(warnings)]`, `pedantic`, `nursery`)
    - `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps`
-   - Full workspace test suite (`cargo test --workspace --locked`, **2,994 / 2,994** local tests + full `armeilleure` suite on Ubuntu CI)
-   - DCO 1.1 `Signed-off-by:` verification on all Pull Requests
-   - `cargo-audit` (RustSec advisory scan) & `cargo-deny` (licenses, bans, sources, advisories)
+   - Full workspace test suite (`cargo test --workspace --locked`, **3,032 / 3,032** local tests + full `armeilleure` suite on Ubuntu CI)
+   - DCO 1.1 `Signed-off-by:` verification on all Pull Requests & SSH-signed release tags (`v0.4.0+`)
+   - `cargo-audit` (RustSec advisory scan) & `cargo-deny` (licenses, bans, sources, advisories — **0 advisories, 0 unmaintained crates**)
 2. **CodeQL Security & Quality (`codeql.yml`)**: Static taint & vulnerability analysis on Rust and Python code on every push, PR, and weekly schedule.
 3. **OpenSSF Scorecard (`scorecard.yml`)**: Automated supply-chain health scoring uploaded directly to GitHub Security.
 4. **Dynamic Analysis & Coverage (`security-analysis.yml`)**:
@@ -42,7 +42,7 @@ All GitHub Actions workflows use **SHA-pinned action commits** and **least-privi
 
 ## Cryptographic, Privacy & Memory Safety Practices
 
-- **Memory Safety**: Rust's ownership/borrow checker enforces spatial and temporal memory safety across the Desktop UI and Switch 2 Big Picture Mode (`#![deny(unsafe_code)]` in `src/gui.rs` and `src/big_picture.rs`), content parsers (`ryujinx-libhac`), kernel, and HOS services. Minimal `unsafe` blocks are isolated to Vulkan FFI, guest fastmem, and JIT emission with explicit `// SAFETY:` invariants.
+- **Memory Safety**: Rust's ownership/borrow checker enforces spatial and temporal memory safety across the Desktop UI and Switch 2 Big Picture Mode (`#![deny(unsafe_code)]` in `src/gui.rs`, `src/big_picture.rs`, and `crates/ryujinx-common/src/utilities/utc_time.rs`), content parsers (`ryujinx-libhac`), kernel, and HOS services. Minimal `unsafe` blocks are isolated to Vulkan FFI, guest fastmem, and JIT emission with explicit `// SAFETY:` invariants.
 - **Privacy-Sanitized Reporting (`src/compat_report.rs`)**: Compatibility reports sent to `https://compat.switchemu.dev` are explicitly user-triggered and strip local file paths, hostnames, usernames, and cryptographic keys before transmission.
 - **Cryptography**:
   - Guest TLS (`ssl` service) uses pure-Rust `rustls` (TLS 1.2/1.3, verified certificate chains).

@@ -1,6 +1,6 @@
 # Architecture & Crates
 
-SwitchEmu (`ryujinx-rust` `v0.3.0`) is organized as a modular **31-crate Rust workspace** (Rust Edition 2024, MSRV 1.89.0) with strict workspace lints (`#![deny(warnings)]`, `clippy::pedantic`, `clippy::nursery`, `missing_docs`), paired with our edge-hosted Compatibility Portal (`web/compat-portal/`).
+SwitchEmu (`ryujinx-rust` `v0.4.0`) is organized as a modular **31-crate Rust workspace** (Rust Edition 2024, MSRV 1.89.0) with strict workspace lints (`#![deny(warnings)]`, `clippy::pedantic`, `clippy::nursery`, `missing_docs`), paired with our edge-hosted Compatibility Portal (`web/compat-portal/`).
 
 ---
 
@@ -60,5 +60,5 @@ flowchart TD
 The standalone `ryujinx-shader-tools` binary compiles Maxwell/Ampere shaders directly to SPIR-V and GLSL for corpus testing and driver debugging:
 
 - **Retail Corpus**: **20,732 / 20,732 shaders across 67 retail Switch titles (100.00% pass rate)** for both SPIR-V and GLSL output.
-- **Workspace Unit Tests**: **2,994 / 2,994 passing (0 failed)** across the workspace.
+- **Workspace Unit Tests**: **3,032 / 3,032 passing (0 failed)** across the workspace.
 - See [docs/ARCHITECTURE.md](https://github.com/RandyNorthrup/ryujinx-rust/blob/main/docs/ARCHITECTURE.md) and [docs/ASSURANCE_CASE.md](https://github.com/RandyNorthrup/ryujinx-rust/blob/main/docs/ASSURANCE_CASE.md) for trust boundaries, threat model, and design invariants.

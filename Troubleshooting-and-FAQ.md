@@ -8,9 +8,9 @@
 SwitchEmu is an open-source, clean-room emulator and does **not** distribute copyrighted keys, firmware, or games. Dump them legally from your own Nintendo Switch / Switch 2 hardware using standard homebrew dumping tools.
 
 ### Which firmware, key versions, and formats are supported?
-SwitchEmu `v0.3.0` supports:
-- **Nintendo Switch 1 (`NX`)**: `.nsp`, `.xci`, `.nsz`/`.ncz`, `.nro`, BKTR updates, and DLC up through **Firmware 23.6.0 / Keys 23.5.0+**.
-- **Nintendo Switch 2 (`Ounce`)**: `.nup` and `zbic` compressed packages with Switch 2 firmware & matching keyset derivation (symmetric Switch 1/2 fallback in the default data directory).
+SwitchEmu `v0.4.0` supports:
+- **Nintendo Switch 1 (`NX`)**: `.nsp`, `.xci` (including automatic bundled `Patch` CNMT loading on revised carts), `.nsz`/`.ncz`, `.nro`, BKTR updates, and DLC up through **Firmware 23.6.0 / Keys 23.5.0+**.
+- **Nintendo Switch 2 (`Ounce`)**: `.nup` and `zbic` compressed packages (with disk-backed `/var/tmp` extent caching on Linux to prevent `/tmp` `tmpfs` exhaustion), native 4K (`3840×2160`) & `120 Hz` display modes, and Switch 2 firmware/keyset derivation (symmetric Switch 1/2 fallback).
 
 ### How can I check if a ROM dump is valid or corrupted?
 Run SwitchEmu's built-in container/NCA integrity verifier before launching:
