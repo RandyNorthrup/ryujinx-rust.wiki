@@ -1,8 +1,10 @@
-# Troubleshooting & FAQ
+# SwitchEmu Troubleshooting & FAQ
+
+Answers to common questions about SwitchEmu, and fixes for keys, firmware, black screens, and caches. If one game misbehaves, check its known issues in the **[compatibility database](https://compat.switchemu.dev)** first. Downloads and an overview are at **[switchemu.dev](https://switchemu.dev)**.
 
 ---
 
-## Frequently Asked Questions
+## SwitchEmu Frequently Asked Questions
 
 ### Where do I get `prod.keys`, firmware, or Switch / Switch 2 ROMs?
 SwitchEmu is an open-source, clean-room emulator and does **not** distribute copyrighted keys, firmware, or games. Dump them legally from your own Nintendo Switch / Switch 2 hardware using standard homebrew dumping tools.
@@ -32,7 +34,7 @@ Yes! Open **Profiles → External Emulator Sync** to detect existing installs an
 
 ---
 
-## Common Issues & Fixes
+## Fixes for Common SwitchEmu Problems
 
 ### "Keys: Missing" or "FW: Missing" in the status bar
 - Open **Settings → System** and install both `prod.keys` and your firmware ZIP/folder.

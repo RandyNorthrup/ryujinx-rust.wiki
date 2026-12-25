@@ -1,10 +1,10 @@
-# Graphics & Performance Tuning
+# SwitchEmu Graphics Settings & Performance Tuning (Vulkan, OpenGL, 4K)
 
-SwitchEmu is engineered from the ground up in Rust to minimize frame-time jitter, host memory usage, and boot latency without sacrificing hardware accuracy across both **Maxwell (Switch 1)** and **Ampere T239 (Switch 2)** titles.
+SwitchEmu is engineered from the ground up in Rust to minimize frame-time jitter, host memory usage, and boot latency without sacrificing hardware accuracy across both **Maxwell (Switch 1)** and **Ampere T239 (Switch 2)** titles. Test reports in the **[compatibility database](https://compat.switchemu.dev/games/tested)** list the graphics card, resolution, and frame rate for each tested game, so you can compare them with your PC. Project overview: **[switchemu.dev](https://switchemu.dev)**.
 
 ---
 
-## Graphics Backends
+## Vulkan and OpenGL Graphics Backends
 
 ### Vulkan (Recommended Default)
 Built directly on `ash` + `gpu-allocator` with modern zero-stutter Vulkan extensions automatically detected at startup:
@@ -24,7 +24,7 @@ Built directly on `ash` + `gpu-allocator` with modern zero-stutter Vulkan extens
 
 ---
 
-## CPU JIT & PPTC (`armeilleure`)
+## CPU JIT and PPTC Cache (`armeilleure`)
 
 - **Two-Tier Cranelift JIT**:
   - **Tier-0 (Fast Cold Boot)**: Compact instruction units with single-block register promotion compile in microseconds for fast Time-to-First-Frame (TTFF).
@@ -35,7 +35,7 @@ Built directly on `ash` + `gpu-allocator` with modern zero-stutter Vulkan extens
 
 ---
 
-## Recommended Settings by Hardware Tier
+## Recommended SwitchEmu Settings by PC Hardware
 
 | Profile | Backend | Res Scale | Scaling Filter | AA | VRAM Mode | DRAM |
 |---|---|---|---|---|---|---|
@@ -46,7 +46,7 @@ Built directly on `ash` + `gpu-allocator` with modern zero-stutter Vulkan extens
 
 ---
 
-## VSync & Frame Pacing Modes
+## VSync, Frame Pacing, and 120 Hz Modes
 
 - **`Switch` (Recommended for Gameplay)**: Dedicated high-priority `VsyncCompositor` thread using monotonic wall-clock `Instant` timing + Windows high-resolution waitable timers + 2.5 ms final spin margin for sub-0.1 ms pacing jitter at native 30/60 Hz (Switch 1) and up to **`120 Hz` (`8.33 ms`)** on Switch 2.
 - **`Unbounded` (Benchmarking / High-Refresh Unlock)**: Presents immediately on every guest `QueueBuffer`, ideal for unlocked-FPS mods and raw throughput benchmarks.

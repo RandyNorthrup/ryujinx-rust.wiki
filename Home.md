@@ -2,13 +2,15 @@
   <img src="images/banner.png" alt="SwitchEmu — Rust Nintendo Switch &amp; Switch 2 Emulator" width="100%" />
 </p>
 
-Welcome to the official **SwitchEmu (`ryujinx-rust`)** Wiki!
+# SwitchEmu Wiki: Nintendo Switch & Switch 2 Emulator Guides
+
+Welcome to the official **SwitchEmu (`ryujinx-rust`)** Wiki! New here? See what SwitchEmu is at **[switchemu.dev](https://switchemu.dev)**, check your game in the **[compatibility database](https://compat.switchemu.dev)**, then follow **[Getting Started](Getting-Started)**.
 
 **SwitchEmu `v0.4.0`** is a high-performance, full-stack **Nintendo Switch & Nintendo Switch 2 (`Ounce` / Tegra T239)** emulator written from the ground up in Rust (31 workspace crates, Rust Edition 2024), featuring true **Native 4K (`3840×2160`)** rendering (`--native-4k`), **Switch 2 `120 Hz` (`8.33 ms`)** refresh pacing + `120/144/240 Hz` presets, our **ARMeilleure** AArch64/AArch32 Cranelift JIT, **Maxwell & Ampere (`SM_86`) GPU + SPIR-V/GLSL shader translator** (20,732/20,732 retail shaders), modern **Vulkan (`GPL` + `EDS1`/`EDS2` + `VK_EXT_conditional_rendering` + `VK_NV_viewport_array2` + cross-frame persistent descriptors + 4 GiB low-VRAM 4K eviction) & OpenGL 4.6** backends, **Horizon OS kernel & 115+ HOS services** (Switch 1 Firmware 23.6.0 & Switch 2 Ounce Firmware, automatic bundled `Patch` CNMT loading on revised retail XCI cartridges, real save `--import-save`/`--inspect-save`, Switch 1 & 2 `dmnt:cht` cheat archive), a native **`iced` 0.14** desktop interface + **Switch 2 Big Picture Mode (`--big-picture`)**, zero RustSec advisories (`cargo deny`), SSH-signed releases, and our live edge-hosted **[Compatibility Portal](https://compat.switchemu.dev)** (**25,394-game catalog with official box art, honest Lichii tiers, `119 / 119` tested titles Playable including `17 / 17` Switch 2**).
 
 ---
 
-## Quick Navigation
+## SwitchEmu Setup, Controls, and Troubleshooting Guides
 
 | Guide | What You'll Find |
 |---|---|
@@ -16,18 +18,18 @@ Welcome to the official **SwitchEmu (`ryujinx-rust`)** Wiki!
 | **[User Guide & Controls](User-Guide-and-Controls)** | Switch 2 Big Picture Mode, Desktop GUI, Updates/DLC/Mods/Cheats, save migration, Joy-Con 2 Optical Mouse (`F12`), hotkeys (`F1`–`F12`) & Compatibility Reporter |
 | **[Graphics & Performance Tuning](Graphics-and-Performance-Tuning)** | Vulkan GPL/EDS1/2/Conditional Rendering, cross-frame persistent descriptors (`0.33` allocs/f), Ampere Mesh/`HMMA`/BDA/Sparse textures, FSR/AA, PPTC & presets |
 | **[Architecture & Crates](Architecture-and-Crates)** | 31-crate workspace topology, Mermaid system diagram, Maxwell + Ampere shader compiler verification & live Compat Portal architecture |
-| **[Compatibility & Benchmarks](Compatibility-and-Benchmarks)** | Certified `v0.3.0` **live 3D in-game under stress** benchmarks, head-to-head vs Ryubing Canary 1.4.8, **119 / 119 verified library (`102 S1 + 17 S2`)** & live 3D gallery |
+| **[Compatibility & Benchmarks](Compatibility-and-Benchmarks)** | Certified `v0.4.0` **live 3D in-game under stress** benchmarks, head-to-head vs Ryubing Canary 1.4.8, **119 / 119 verified library (`102 S1 + 17 S2`)** & live 3D gallery |
 | **[Security, Compliance & Mirrors](Security-Compliance-and-Mirrors)** | OpenSSF Best Practices (`#18269`), CodeQL, Scorecard, ASan/Coverage, Sigstore provenance, Compat Portal & 3-provider Git/Wiki/Release mirrors |
 | **[Troubleshooting & FAQ](Troubleshooting-and-FAQ)** | Switch 1/2 keys & firmware matching, `--verify-rom`, cache purging, driver tips & bug-report log collection |
 
 ---
 
-## Live Screenshots (`v0.4.0` — Native 4K `3840×2160` & Zero Title-Screen Policy)
+## SwitchEmu Screenshots: Switch 2 and Switch 1 Games in Native 4K (`v0.4.0`)
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="images/big-picture-ui.jpg" alt="SwitchEmu v0.4.0 Switch 2 Big Picture Mode" width="100%" /><br/>
+      <img src="images/big-picture-ui.jpg" alt="SwitchEmu Big Picture Mode with a row of Switch games" width="100%" /><br/>
       <sub><strong>Switch 2 Big Picture Mode (<code>--big-picture</code>)</strong> — Controller-first HOME carousel, <code>DOCKED 4K</code> &amp; <code>120/144/240 Hz</code></sub>
     </td>
     <td width="50%" align="center">
@@ -59,7 +61,7 @@ Welcome to the official **SwitchEmu (`ryujinx-rust`)** Wiki!
 
 ---
 
-## Official Mirrors & Live Services
+## SwitchEmu Website, Compatibility Database, Downloads, and Mirrors
 
 This Wiki and every Release are automatically mirrored between GitHub, our self-hosted Forgejo instance, and Cloudflare Artifacts so documentation and binaries stay online with zero single points of failure:
 

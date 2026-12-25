@@ -1,10 +1,10 @@
-# Architecture & Crates
+# SwitchEmu Architecture: Rust Crates, AArch64 JIT, and GPU Emulation
 
-SwitchEmu (`ryujinx-rust` `v0.4.0`) is organized as a modular **31-crate Rust workspace** (Rust Edition 2024, MSRV 1.89.0) with strict workspace lints (`#![deny(warnings)]`, `clippy::pedantic`, `clippy::nursery`, `missing_docs`), paired with our edge-hosted Compatibility Portal (`web/compat-portal/`).
+SwitchEmu (`ryujinx-rust` `v0.4.0`) is organized as a modular **31-crate Rust workspace** (Rust Edition 2024, MSRV 1.89.0) with strict workspace lints (`#![deny(warnings)]`, `clippy::pedantic`, `clippy::nursery`, `missing_docs`), paired with our edge-hosted **[Compatibility Portal](https://compat.switchemu.dev)** (`web/compat-portal/`) and the project site at **[switchemu.dev](https://switchemu.dev)** (`web/main-site/`).
 
 ---
 
-## High-Level System Architecture
+## Emulator System Architecture: CPU, GPU, and Horizon OS
 
 ```mermaid
 flowchart TD
@@ -39,7 +39,7 @@ flowchart TD
 
 ---
 
-## Workspace Crate Map
+## Rust Workspace Crate Map
 
 | Layer | Crates / Modules | Responsibilities |
 |---|---|---|
@@ -55,7 +55,7 @@ flowchart TD
 
 ---
 
-## Shader Compiler Verification
+## Maxwell and Ampere Shader Compiler Verification
 
 The standalone `ryujinx-shader-tools` binary compiles Maxwell/Ampere shaders directly to SPIR-V and GLSL for corpus testing and driver debugging:
 

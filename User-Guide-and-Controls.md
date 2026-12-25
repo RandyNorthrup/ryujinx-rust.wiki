@@ -1,6 +1,6 @@
-# User Guide & Controls
+# SwitchEmu User Guide: Big Picture Mode, Settings, Hotkeys, and Controllers
 
-SwitchEmu includes both a controller-first **Switch 2 Big Picture Mode (`--big-picture`)** and a classic `iced` 0.14 **Desktop Shell**, plus a `winit` hardware-accelerated presentation window for live Switch 1 & Switch 2 gameplay.
+SwitchEmu includes both a controller-first **Switch 2 Big Picture Mode (`--big-picture`)** and a classic `iced` 0.14 **Desktop Shell**, plus a `winit` hardware-accelerated presentation window for live Switch 1 & Switch 2 gameplay. Not installed yet? Start at **[switchemu.dev](https://switchemu.dev)** or **[Getting Started](Getting-Started)**, and look up your game in the **[compatibility database](https://compat.switchemu.dev)**.
 
 ---
 
@@ -12,14 +12,14 @@ Launch directly into 10-foot couch/handheld mode with `./ryujinx-rust --big-pict
 - **Built-In Compatibility, Bug & Crash Dump Reporting (`RPT` / `BUG` / `DSC` Dock Icons)**: Submit privacy-sanitized compatibility reports, upload crash/diagnostic dumps with a shareable `DUMP-...` reference ID, file pre-filled GitHub issues, or jump into our **[Discord Community](https://discord.gg/UJwzDaa5aY)** straight from the emulator.
 
 <p align="center">
-  <img src="images/big-picture-ui.jpg" alt="SwitchEmu v0.3.0 Switch 2 Big Picture Mode" width="760" />
+  <img src="images/big-picture-ui.jpg" alt="SwitchEmu Big Picture Mode with a row of Switch games" width="760" />
 </p>
 
 ---
 
-## Desktop GUI Overview
+## SwitchEmu Desktop App Overview
 
-### 1. Game Library (Grid & List Views)
+### 1. Switch Game Library (Grid & List Views)
 - Decodes real Switch 1 Control-NCA, Switch 2 `.nup`, and homebrew NRO cover art automatically; titles without embedded artwork display the retro **SE** emblem.
 - Search instantly by **title name, publisher, or 16-digit Title ID**, filter by console family (`Switch 1`, `Switch 2`) or format (`NSP`, `XCI`, `NSZ`, `NUP`, `NRO`), toggle **Favorites**, and switch between **Grid** and **List** views.
 - Status badges indicate attached `+UPDATE` (BKTR), `+DLC`, `+MOD`, and per-game custom profiles at a glance.
@@ -28,7 +28,7 @@ Launch directly into 10-foot couch/handheld mode with `./ryujinx-rust --big-pict
   <img src="images/gui-library.png" alt="SwitchEmu Library View" width="760" />
 </p>
 
-### 2. Settings (7 Tabs)
+### 2. Emulator Settings (7 Tabs)
 Configure every subsystem live and persist to `Config.json`:
 - **General**: Game directories, dark/light theme, UI locale (all **20 Switch/Ryujinx locales**, 996 keys, including RTL support), Discord Rich Presence.
 - **System**: Docked (1080p / 1440p S2) vs Handheld (720p), DRAM expansion (`4 GiB` / `6 GiB` / `8 GiB` / `12 GiB`), system region/language/timezone, RTC clock offset, one-click Keys & Firmware installers.
@@ -68,7 +68,7 @@ Open the **Support** tab in the top navigation bar (or click **Report Bug / Dump
 
 ---
 
-## Live Gameplay Hotkeys
+## SwitchEmu Keyboard Hotkeys (`F1` to `F12`)
 
 | Hotkey | Action |
 |---|---|
@@ -87,7 +87,7 @@ Open the **Support** tab in the top navigation bar (or click **Report Bug / Dump
 
 ---
 
-## Controller & Keyboard Mapping
+## Controller, Joy-Con 2 Mouse, and Keyboard Mapping
 
 - **Gamepads (Players 1–8)**: Automatic live detection via `gilrs` (Xbox, DualSense/DualShock, Switch Pro Controller, 8BitDo, Steam Deck, Generic XInput/HID), plus DSU/SDL3 motion support.
 - **Joy-Con 2 Optical Mouse (`F12`)**: Native Switch 2 optical mouse pointer & click emulation for Switch 2 titles supporting Joy-Con 2 mouse input.

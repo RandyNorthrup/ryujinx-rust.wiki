@@ -1,16 +1,16 @@
-# Getting Started
+# Getting Started: Install SwitchEmu on Windows or Linux
 
 <p align="center">
   <img src="images/banner.png" alt="SwitchEmu Banner" width="760" />
 </p>
 
-This guide walks through installing or building **SwitchEmu (`ryujinx-rust` `v0.4.0`)**, installing your legally dumped Nintendo Switch / Switch 2 keys and firmware, and launching your first title in Desktop Mode, Native 4K (`--native-4k`), or Switch 2 Big Picture Mode.
+This guide walks through installing or building **SwitchEmu (`ryujinx-rust` `v0.4.0`)**, installing your legally dumped Nintendo Switch / Switch 2 keys and firmware, and launching your first title in Desktop Mode, Native 4K (`--native-4k`), or Switch 2 Big Picture Mode. Before you begin, check how your game runs in the **[SwitchEmu compatibility database](https://compat.switchemu.dev/games/tested)**. For a short overview of the project, see **[switchemu.dev](https://switchemu.dev)**.
 
 > **Legal Notice:** SwitchEmu contains zero copyrighted Nintendo code, firmware, cryptographic keys, or game files. You must dump `prod.keys`, `title.keys`, system firmware, and game titles from your own Nintendo Switch / Switch 2 hardware.
 
 ---
 
-## System Requirements
+## SwitchEmu System Requirements (Windows and Linux)
 
 | Component | Minimum | Recommended |
 |---|---|---|
@@ -22,7 +22,7 @@ This guide walks through installing or building **SwitchEmu (`ryujinx-rust` `v0.
 
 ---
 
-## Option 1: Download a Prebuilt Release
+## Option 1: Download SwitchEmu for Windows or Linux
 
 Prebuilt **Linux (`x86_64`)** and **Windows (`x86_64`, self-contained `.zip`)** binaries, SPDX 2.3 SBOMs, SHA-256 checksums, and Sigstore build provenance attestations are published atomically on every tagged release:
 
@@ -39,9 +39,9 @@ gh attestation verify ryujinx-rust-windows-x86_64.zip --owner RandyNorthrup
 
 ---
 
-## Option 2: Building from Source
+## Option 2: Build SwitchEmu from Source with Cargo
 
-### Ubuntu / Debian Prerequisites
+### Ubuntu and Debian Build Prerequisites
 
 ```bash
 sudo apt-get update
@@ -53,13 +53,13 @@ sudo apt-get install -y \
   libavfilter-dev libavdevice-dev libswresample-dev
 ```
 
-### Windows Prerequisites
+### Windows Build Prerequisites
 
 - Visual Studio Build Tools 2022+ (Desktop development with C++)
 - LLVM/Clang (`LIBCLANG_PATH`), CMake, Ninja, `pkg-config`, `vcpkg` (`opus`, `zstd`, `pkgconf`), FFmpeg 8.1 LGPL shared libs, and Vulkan SDK (or Vulkan-capable GPU driver)
 - Rust toolchain (`rustup` targeting `x86_64-pc-windows-msvc`)
 
-### Clone & Build
+### Clone and Build ryujinx-rust
 
 Clone from either the primary GitHub repository or the self-hosted Forgejo mirror:
 
@@ -79,9 +79,9 @@ Compiled release binaries are written to:
 
 ---
 
-## Installing Keys & Firmware
+## Install prod.keys and Switch / Switch 2 Firmware
 
-### Via Desktop GUI or Big Picture Mode (Recommended)
+### Install Keys and Firmware in the App (Recommended)
 
 1. Launch `./target/release/ryujinx-rust` (Desktop Mode) or `./target/release/ryujinx-rust --big-picture` (Switch 2 Big Picture Mode).
 2. Open **Settings → System** (or **Profiles → External Emulator Sync** to one-click import keys, firmware, and saves from an existing Ryujinx/Yuzu/Eden/Citron/Sudachi install).
@@ -90,10 +90,10 @@ Compiled release binaries are written to:
 5. Open **Library → Add Folder** and point SwitchEmu at your `.nsp`, `.xci`, `.nsz`, `.nup`, or `.nro` directories.
 
 <p align="center">
-  <img src="images/big-picture-ui.jpg" alt="SwitchEmu v0.3.0 Switch 2 Big Picture Mode" width="760" />
+  <img src="images/big-picture-ui.jpg" alt="SwitchEmu Big Picture Mode with a row of Switch games" width="760" />
 </p>
 
-### Via CLI Flags
+### Launch Games and Set Keys from the Command Line
 
 ```bash
 # Launch Switch 2 Big Picture Mode
@@ -113,7 +113,7 @@ Compiled release binaries are written to:
   /path/to/game.nsp
 ```
 
-### Default Data Directory Layout
+### SwitchEmu Data Folder Layout
 
 ```text
 <data-dir>/

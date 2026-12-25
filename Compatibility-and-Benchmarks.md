@@ -1,12 +1,12 @@
-# Compatibility & Benchmarks (`v0.4.0`)
+# SwitchEmu Game Compatibility & Benchmarks: Switch 2 and Switch 1 (`v0.4.0`)
 
-> **Live Searchable Database**: Browse all **25,394 Switch 1 & Switch 2 titles** with official box art (`99.06%` overall, `100%` on tested titles), honest Lichii-style tiers (`Playable`, `In-Game`, `Menus`, `Boots`, `Nothing`, `Untested` — **zero unproven `Perfect` claims**), **`119 / 119` tested titles Playable (`17 / 17` Switch 2 + `102 / 102` Switch 1)**, dual-GPU native 4K (`3840×2160`) screenshots & hardware reports, downloadable Switch 1 & 2 Cheat Archive, and community submissions at **[https://compat.switchemu.dev](https://compat.switchemu.dev)**.
+> **Live Searchable Database**: Browse all **25,394 Switch 1 & Switch 2 titles** with official box art (`99.06%` overall, `100%` on tested titles), honest Lichii-style tiers (`Playable`, `In-Game`, `Menus`, `Boots`, `Nothing`, `Untested` — **zero unproven `Perfect` claims**), **`119 / 119` tested titles Playable (`17 / 17` Switch 2 + `102 / 102` Switch 1)**, dual-GPU native 4K (`3840×2160`) screenshots & hardware reports, downloadable Switch 1 & 2 Cheat Archive, and community submissions at **[https://compat.switchemu.dev](https://compat.switchemu.dev)**. Start with [all tested games](https://compat.switchemu.dev/games/tested) or the [Switch 2 list](https://compat.switchemu.dev/games/switch2). Project overview: [switchemu.dev](https://switchemu.dev).
 >
 > **Zero Title-Screen Policy**: Every benchmark figure and screenshot on this page is measured **strictly inside live 3D in-game gameplay under active scripted movement, combat, racing, and 360° camera stress** (`--bench-start-ms` / `--frametime-csv` / `tools/stress_scripts/`), excluding all boot screens, title menus, loading bars, and intros. Every measurement window is backed by **visually inspected in-window screenshots** confirming live 3D rendering with zero fabricated claims.
 
 ---
 
-## Dual-GPU Test Rigs & Methodology
+## Benchmark Hardware and Test Method
 
 1. **`MINI-DT` (Windows 11 64-bit)**: Intel Core i9-12900HK • 31.8 GiB RAM • **Intel Iris Xe Integrated GPU (96 EU)** (Vulkan 1.4, `GPL=true`, `EDS1/2=true`, `VK_EXT_conditional_rendering=true`, `VK_KHR_push_descriptor=true`, HW ASTC LDR)
 2. **`neodesk` (NeoDesk OS Arch Linux 64-bit)**: Intel Core i5-8400 • 15 GiB RAM + 15.5 GiB zram • **NVIDIA GeForce GTX 1650 (4 GiB VRAM, driver `620.85.02`, `VK_NV_viewport_array2`)** • 144 Hz display • FFmpeg 8.1 (`libdav1d` AV1 + VP9 + HEVC)
@@ -58,7 +58,7 @@
 
 ---
 
-## Live 3D In-Game Head-to-Head vs Ryubing Canary 1.4.8
+## SwitchEmu vs Ryubing Canary 1.4.8 Benchmarks
 
 Measured sequentially on the identical i9-12900HK + Intel Iris Xe system (`1× Docked Vulkan`, warm cache, `Dummy` audio, `VK_LAYER_RYU_bench`, 3+ screenshots visually inspected strictly inside each live gameplay window):
 
@@ -74,9 +74,9 @@ Measured sequentially on the identical i9-12900HK + Intel Iris Xe system (`1× D
 
 ---
 
-## Real Vulkan Live 3D Gameplay Gallery (`v0.4.0` — Native 4K `3840×2160`)
+## Switch 2 and Switch 1 Gameplay Screenshots (`v0.4.0` — Native 4K `3840×2160`)
 
-### Nintendo Switch 2 (`Ounce` / Ampere T239)
+### Nintendo Switch 2 Games (`Ounce` / Ampere T239)
 
 <table>
   <tr>
@@ -121,7 +121,7 @@ Measured sequentially on the identical i9-12900HK + Intel Iris Xe system (`1× D
   </tr>
 </table>
 
-### Nintendo Switch 1 (`NX` / Maxwell)
+### Nintendo Switch 1 Games (`NX` / Maxwell)
 
 <table>
   <tr>

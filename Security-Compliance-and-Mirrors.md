@@ -1,25 +1,25 @@
-# Security, Compliance & Mirrors
+# SwitchEmu Security, OpenSSF Compliance & Git Mirrors
 
 SwitchEmu is engineered with defense-in-depth supply-chain security, automated static/dynamic analysis, privacy-sanitized telemetry, and **3-provider independent repository & wiki redundancy**.
 
 ---
 
-## Redundant Multi-Provider Mirrors & Live Infrastructure
+## GitHub, Forgejo, and Cloudflare Mirrors
 
 Every push, release tag, and wiki update is automatically synchronized across **three completely independent infrastructure providers** via `.github/workflows/mirror.yml` and Forgejo's 10-minute pull-mirror:
 
 | Tier | Provider | Code / Live Endpoint | Wiki | Sync Mechanism |
 |---|---|---|---|---|
 | **Primary** | **GitHub** | https://github.com/RandyNorthrup/ryujinx-rust | https://github.com/RandyNorthrup/ryujinx-rust/wiki | Canonical development forge, CI, Issues, Discussions, Releases |
-| **Self-Hosted Mirror** | **Forgejo on Railway (`switchemu.dev`)** | https://git.switchemu.dev/RandyNorthrup/ryujinx-rust | https://git.switchemu.dev/RandyNorthrup/ryujinx-rust/wiki | Instant push-triggered + 10-minute independent pull-mirror (Postgres + persistent `/data` volume) |
+| **Self-Hosted Mirror** | **Forgejo on Railway (`git.switchemu.dev`)** | https://git.switchemu.dev/RandyNorthrup/ryujinx-rust | https://git.switchemu.dev/RandyNorthrup/ryujinx-rust/wiki | Instant push-triggered + 10-minute independent pull-mirror (Postgres + persistent `/data` volume) |
 | **Independent Cold Backup** | **Cloudflare Artifacts** | `switchemu/ryujinx-rust` (Cloudflare edge Git) | `switchemu/ryujinx-rust-wiki` | Automated `git push --prune --force` of all branches, tags, and wiki commits on every push + every 6 hours |
 | **Compatibility Portal** | **Cloudflare Workers + D1** | https://compat.switchemu.dev (`web/compat-portal/`) | — | Edge-hosted live Switch 1 & Switch 2 database (`switchemu-compat-db`, 119/119 verified titles, privacy-sanitized reports) |
 
-> Visiting **`https://switchemu.dev`** or **`https://www.switchemu.dev`** routes directly to the self-hosted Forgejo repository via Cloudflare Dynamic Redirect Rules.
+> **[switchemu.dev](https://switchemu.dev)** is the project site (Cloudflare Worker, `web/main-site/`). `www.switchemu.dev` redirects there. The self-hosted repository is at **[git.switchemu.dev](https://git.switchemu.dev/RandyNorthrup/ryujinx-rust)**.
 
 ---
 
-## Automated CI, Static & Dynamic Security Pipeline
+## Automated CI and Security Scanning (CodeQL, Scorecard, Sanitizers)
 
 All GitHub Actions workflows use **SHA-pinned action commits** and **least-privilege `permissions: {}` defaults**:
 
@@ -40,7 +40,7 @@ All GitHub Actions workflows use **SHA-pinned action commits** and **least-privi
 
 ---
 
-## Cryptographic, Privacy & Memory Safety Practices
+## Cryptography, Privacy, and Memory Safety
 
 - **Memory Safety**: Rust's ownership/borrow checker enforces spatial and temporal memory safety across the Desktop UI and Switch 2 Big Picture Mode (`#![deny(unsafe_code)]` in `src/gui.rs`, `src/big_picture.rs`, and `crates/ryujinx-common/src/utilities/utc_time.rs`), content parsers (`ryujinx-libhac`), kernel, and HOS services. Minimal `unsafe` blocks are isolated to Vulkan FFI, guest fastmem, and JIT emission with explicit `// SAFETY:` invariants.
 - **Privacy-Sanitized Reporting (`src/compat_report.rs`)**: Compatibility reports sent to `https://compat.switchemu.dev` are explicitly user-triggered and strip local file paths, hostnames, usernames, and cryptographic keys before transmission.
