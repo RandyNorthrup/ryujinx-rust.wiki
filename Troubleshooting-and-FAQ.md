@@ -7,7 +7,10 @@ Answers to common questions about SwitchEmu, and fixes for keys, firmware, black
 ## SwitchEmu Frequently Asked Questions
 
 ### Where do I get `prod.keys`, firmware, or Switch / Switch 2 ROMs?
-SwitchEmu is an open-source, clean-room emulator and does **not** distribute copyrighted keys, firmware, or games. Dump them legally from your own Nintendo Switch / Switch 2 hardware using standard homebrew dumping tools.
+SwitchEmu is an open-source emulator and does **not** distribute copyrighted keys, firmware, or games. Dump them legally from your own Nintendo Switch / Switch 2 hardware using standard homebrew dumping tools.
+
+### Is SwitchEmu a port of Ryujinx?
+Partly. The Switch 1 core is a Rust port of Ryujinx, the MIT-licensed emulator written in C#, which was also the reference for testing and debugging. Switch 2 support, native 4K mode, Big Picture mode, and the cheat engine are clean-room work added on top: they were not ported from Ryujinx. The Switch 2 GPU code follows public NVIDIA documentation and the MIT-licensed Mesa drivers.
 
 ### Which firmware, key versions, and formats are supported?
 SwitchEmu `v0.4.0` supports:
@@ -24,7 +27,7 @@ Run SwitchEmu's built-in container/NCA integrity verifier before launching:
 Yes! Launch `./target/release/ryujinx-rust --big-picture` (or press **`F11`** in the launcher) for the controller-first Switch 2 HOME interface, and press **`F12`** in-game to toggle **Joy-Con 2 Optical Mouse Mode**.
 
 ### Where can I check game compatibility or submit a test report?
-Visit our live Compatibility Portal at **[https://compat.switchemu.dev](https://compat.switchemu.dev)** (**119 / 119 verified titles**), or click **RPT** in Switch 2 Big Picture Mode to submit a privacy-sanitized report directly from the emulator.
+Visit our live Compatibility Portal at **[https://compat.switchemu.dev](https://compat.switchemu.dev)**, or click **RPT** in Switch 2 Big Picture Mode to submit a privacy-sanitized report directly from the emulator.
 
 ### Does SwitchEmu support updates (BKTR), DLC, mods, and cheats?
 Yes! In the desktop GUI, select any title → **Properties** to attach `.nsp` updates (BKTR), add DLC `.nsp` packages, install Atmosphère ExeFS IPS / LayeredFS `.zip` mods, and load Atmosphère `.txt` / `.pchtxt` cheats. Press **`F2`** during gameplay to hot-reload cheats live.

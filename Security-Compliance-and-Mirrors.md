@@ -13,7 +13,7 @@ Every push, release tag, and wiki update is automatically synchronized across **
 | **Primary** | **GitHub** | https://github.com/RandyNorthrup/ryujinx-rust | https://github.com/RandyNorthrup/ryujinx-rust/wiki | Canonical development forge, CI, Issues, Discussions, Releases |
 | **Self-Hosted Mirror** | **Forgejo on Railway (`git.switchemu.dev`)** | https://git.switchemu.dev/RandyNorthrup/ryujinx-rust | https://git.switchemu.dev/RandyNorthrup/ryujinx-rust/wiki | Instant push-triggered + 10-minute independent pull-mirror (Postgres + persistent `/data` volume) |
 | **Independent Cold Backup** | **Cloudflare Artifacts** | `switchemu/ryujinx-rust` (Cloudflare edge Git) | `switchemu/ryujinx-rust-wiki` | Automated `git push --prune --force` of all branches, tags, and wiki commits on every push + every 6 hours |
-| **Compatibility Portal** | **Cloudflare Workers + D1** | https://compat.switchemu.dev (`web/compat-portal/`) | — | Edge-hosted live Switch 1 & Switch 2 database (`switchemu-compat-db`, 119/119 verified titles, privacy-sanitized reports) |
+| **Compatibility Portal** | **Cloudflare Workers + D1** | https://compat.switchemu.dev (`web/compat-portal/`) | — | Edge-hosted live Switch 1 & Switch 2 database (`switchemu-compat-db`, project test results, privacy-sanitized reports) |
 
 > **[switchemu.dev](https://switchemu.dev)** is the project site (Cloudflare Worker, `web/main-site/`). `www.switchemu.dev` redirects there. The self-hosted repository is at **[git.switchemu.dev](https://git.switchemu.dev/RandyNorthrup/ryujinx-rust)**.
 

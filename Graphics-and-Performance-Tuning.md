@@ -1,6 +1,6 @@
 # SwitchEmu Graphics Settings & Performance Tuning (Vulkan, OpenGL, 4K)
 
-SwitchEmu is engineered from the ground up in Rust to minimize frame-time jitter, host memory usage, and boot latency without sacrificing hardware accuracy across both **Maxwell (Switch 1)** and **Ampere T239 (Switch 2)** titles. Test reports in the **[compatibility database](https://compat.switchemu.dev/games/tested)** list the graphics card, resolution, and frame rate for each tested game, so you can compare them with your PC. Project overview: **[switchemu.dev](https://switchemu.dev)**.
+SwitchEmu is written in Rust and tuned to minimize frame-time jitter, host memory usage, and boot latency without sacrificing hardware accuracy across both **Maxwell (Switch 1)** and **Ampere T239 (Switch 2)** titles. Test reports in the **[compatibility database](https://compat.switchemu.dev/games/tested)** list the graphics card, resolution, and frame rate for each tested game, so you can compare them with your PC. Project overview: **[switchemu.dev](https://switchemu.dev)**.
 
 ---
 

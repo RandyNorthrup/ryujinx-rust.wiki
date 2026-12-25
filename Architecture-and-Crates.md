@@ -44,7 +44,7 @@ flowchart TD
 | Layer | Crates / Modules | Responsibilities |
 |---|---|---|
 | **Application Shell** | `ryujinx` (bin `ryujinx-rust`), `ryujinx-locale-macros` | Switch 2 Big Picture Mode (`src/big_picture.rs`), `iced` 0.14 Desktop GUI, `winit` live window, `--verify-rom` CLI, privacy-sanitized Compat Reporter (`src/compat_report.rs`), 20-locale i18n, Discord RPC, save backup/migration |
-| **Compatibility Portal** | `web/compat-portal/` | Cloudflare Workers + D1 TypeScript portal deployed at `https://compat.switchemu.dev` (119/119 verified titles & community report API) |
+| **Compatibility Portal** | `web/compat-portal/` | Cloudflare Workers + D1 TypeScript portal deployed at `https://compat.switchemu.dev` (test results & community report API) |
 | **Core & Memory** | `ryujinx-common`, `ryujinx-memory`, `ryujinx-cpu` | Configuration, high-res timers, performance counters, lock-free page tracking, virtual memory & guest fault diagnostics |
 | **CPU JIT** | `armeilleure` | Full AArch64 + AArch32/Thumb decoders, SSA IR, Cranelift x86_64/ARM64 Tier-0/Tier-1 codegen, direct tail-call chaining, versioned PPTC cache |
 | **Kernel & Horizon OS** | `ryujinx-kernel`, `ryujinx-horizon-common`, `ryujinx-horizon`, `ryujinx-hle`, `ryujinx-*-macros` | Preemptive 4-core scheduler, `KPageTable`, SVCs, CMIF/TIPC IPC server, 115+ HOS & Switch 2 (`switch2`, `gsv`) services, 7 HLE library applets, Atmosphère cheats |
