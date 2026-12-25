@@ -1,6 +1,6 @@
 # SwitchEmu Architecture: Rust Crates, AArch64 JIT, and GPU Emulation
 
-SwitchEmu (`ryujinx-rust` `v0.4.0`) is organized as a modular **31-crate Rust workspace** (Rust Edition 2024, MSRV 1.89.0) with strict workspace lints (`#![deny(warnings)]`, `clippy::pedantic`, `clippy::nursery`, `missing_docs`), paired with our edge-hosted **[Compatibility Portal](https://compat.switchemu.dev)** (`web/compat-portal/`) and the project site at **[switchemu.dev](https://switchemu.dev)** (`web/main-site/`).
+SwitchEmu (`ryujinx-rust` `v0.5.0`) is organized as a modular **31-crate Rust workspace** (Rust Edition 2024, MSRV 1.85) with strict workspace lints (`#![deny(warnings)]`, `clippy::pedantic`, `clippy::nursery`, `missing_docs`), paired with our edge-hosted **[Compatibility Portal](https://compat.switchemu.dev)** (`web/compat-portal/`) and the project site at **[switchemu.dev](https://switchemu.dev)** (`web/main-site/`).
 
 ---
 
@@ -59,6 +59,6 @@ flowchart TD
 
 The standalone `ryujinx-shader-tools` binary compiles Maxwell/Ampere shaders directly to SPIR-V and GLSL for corpus testing and driver debugging:
 
-- **Retail Corpus**: **20,732 / 20,732 shaders across 67 retail Switch titles (100.00% pass rate)** for both SPIR-V and GLSL output.
-- **Workspace Unit Tests**: **3,032 / 3,032 passing (0 failed)** across the workspace.
+- **Retail Corpus**: **47,793 retail Switch 1 & Switch 2 shaders** verified (`37,347` Switch 1 + `10,446` Switch 2 Ampere) for SPIR-V/GLSL translation.
+- **Workspace Unit Tests**: **3,277 / 3,277 passing (0 failed)** locally on Windows (`--exclude armeilleure`) + full `armeilleure` suite on Linux CI.
 - See [docs/ARCHITECTURE.md](https://github.com/RandyNorthrup/ryujinx-rust/blob/main/docs/ARCHITECTURE.md) and [docs/ASSURANCE_CASE.md](https://github.com/RandyNorthrup/ryujinx-rust/blob/main/docs/ASSURANCE_CASE.md) for trust boundaries, threat model, and design invariants.

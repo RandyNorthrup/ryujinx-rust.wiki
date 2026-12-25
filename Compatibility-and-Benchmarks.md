@@ -1,6 +1,6 @@
-# SwitchEmu Game Compatibility & Benchmarks: Switch 2 and Switch 1 (`v0.4.0`)
+# SwitchEmu Game Compatibility & Benchmarks: Switch 2 and Switch 1 (`v0.5.0`)
 
-> **Live Searchable Database**: Browse all **25,394 Switch 1 & Switch 2 titles** with official box art (`99.06%` overall, `100%` on tested titles), Lichii-style tiers (`Playable`, `In-Game`, `Menus`, `Boots`, `Nothing`, `Untested`), **`119 / 119` tested titles Playable (`17 / 17` Switch 2 + `102 / 102` Switch 1)** (many Switch 1 ratings are marked *initial check only* and have no measured frame rate yet), dual-GPU native 4K (`3840×2160`) screenshots & hardware reports, downloadable Switch 1 & 2 Cheat Archive, and community submissions at **[https://compat.switchemu.dev](https://compat.switchemu.dev)**. Start with [all tested games](https://compat.switchemu.dev/games/tested) or the [Switch 2 list](https://compat.switchemu.dev/games/switch2). Project overview: [switchemu.dev](https://switchemu.dev).
+> **Live Searchable Database & Per-Refresh-Rate Quality Tiers**: Browse all **25,394 Switch 1 & Switch 2 titles** with official box art (`99.06%` overall, `100%` on tested titles), interactive **`30 / 60 / 120 / 144 Hz` quality-tier benchmark matrices** (`720p`/`900p`/`1080p`/`1440p`/`1620p`/`4K`/`Auto-Tune` per GPU tier), Lichii-style tiers (`Playable`, `In-Game`, `Menus`, `Boots`, `Nothing`, `Untested`), **`119 / 119` tested titles Playable (`17 / 17` Switch 2 + `102 / 102` Switch 1)** (many Switch 1 ratings are marked *initial check only* and have no measured frame rate yet), dual-GPU native 4K (`3840×2160`) screenshots & hardware reports, downloadable Switch 1 & 2 Cheat Archive, and community submissions at **[https://compat.switchemu.dev](https://compat.switchemu.dev)**. Start with [all tested games](https://compat.switchemu.dev/games/tested) or the [Switch 2 list](https://compat.switchemu.dev/games/switch2). Project overview: [switchemu.dev](https://switchemu.dev).
 >
 > **How These Were Measured**: Every benchmark figure and screenshot on this page is measured **strictly inside live 3D in-game gameplay under active scripted movement, combat, racing, and 360° camera stress** (`--bench-start-ms` / `--frametime-csv` / `tools/stress_scripts/`), excluding all boot screens, title menus, loading bars, and intros. Every measurement window is backed by **visually inspected in-window screenshots** confirming live 3D rendering.
 
@@ -10,8 +10,8 @@
 
 1. **`MINI-DT` (Windows 11 64-bit)**: Intel Core i9-12900HK • 31.8 GiB RAM • **Intel Iris Xe Integrated GPU (96 EU)** (Vulkan 1.4, `GPL=true`, `EDS1/2=true`, `VK_EXT_conditional_rendering=true`, `VK_KHR_push_descriptor=true`, HW ASTC LDR)
 2. **`neodesk` (NeoDesk OS Arch Linux 64-bit)**: Intel Core i5-8400 • 15 GiB RAM + 15.5 GiB zram • **NVIDIA GeForce GTX 1650 (4 GiB VRAM, driver `620.85.02`, `VK_NV_viewport_array2`)** • 144 Hz display • FFmpeg 8.1 (`libdav1d` AV1 + VP9 + HEVC)
-- **System & Build**: Switch 1 Firmware **23.6.0** / Keys **23.5.0** + Switch 2 (`Ounce`) Firmware/Keys, native **4K (`3840×2160`, `--native-4k`)** & **1× Docked (1080p)**, Vulkan backend, Fat-LTO `v0.4.0` release (`lto = "fat"`, `codegen-units = 1`), active HOS DSP audio synthesis (`--audio-backend dummy` muted host output).
-- **`v0.4.0` Breakthroughs**: True native 4K (`3840×2160`) pipeline + Switch 2 `120 Hz` (`8.33 ms`) refresh pacing, *Kirby Air Riders* track-loading stall fixed (`-12.6 GiB` RAM, `4×` shader cache load → **`17 / 17` Switch 2 Playable**), *Pokémon Legends: Z-A* non-contiguous multi-range VB/IB/UBO missing-geometry fix + `1024`-entry buffer cache, `VK_NV_viewport_array2` (*Mario Tennis Fever* 4K blowout fixed), Linux `.nup` `/var/tmp` disk-backed caching (*Orbitals* `0 → 2,995` frames), presented-frame VRAM eviction + discrete host-cached buffers (**`31×` faster `vk_bset`**, **`5.1×` faster *Mario Kart World* 4K p50**, **`0 / 17` OOMs on 4 GiB GTX 1650**), and deterministic cycle-breaking GPU teardown.
+- **System & Build**: Switch 1 Firmware **23.6.0** / Keys **23.5.0** + Switch 2 (`Ounce`) Firmware/Keys, native **4K (`3840×2160`, `--native-4k`)**, stock docked (`1620p`/`1440p`/`1080p`/`900p`), `720p`, and **`--auto-tune`**, Vulkan backend, Fat-LTO `v0.5.0` release (`lto = "fat"`, `codegen-units = 1`), active HOS DSP audio synthesis (`--audio-backend dummy` muted host output).
+- **`v0.5.0` Wave 1–4 Breakthroughs**: Hardware-aware `--auto-tune --auto-target-fps <30|60|120|144>` & per-refresh-rate portal benchmark matrices, **5.1× AVX2 ASTC decoder** & **13–18× bit-exact AVX2 BC7 encoder**, `guest_write_journal` + native MME2 `slot=0x3b` HLE (**`-58%`** *Mario Kart World* compute cost, **`+61%`** frames), non-blocking LTO pipeline cache + `ThreadedRenderer::begin_shutdown()` (**fixed *Kirby Air Riders* shutdown hang: `rc=0`, `20.92 FPS` warm / `55.6 FPS` median** on 4 GiB GTX 1650!), safe RT/texture pool eviction + auto ASTC→BC7 pressure recompression (**`2.69×` faster 4K *Tears of the Kingdom S2*: `8.01 → 21.55 FPS`, host RAM `7,248 → 2,965 MB`**, **`69.74 FPS` 4K *SMB Wonder S2***), low-priority Tier-1 JIT + periodic `RYUPPTC7` checkpointing, and multi-core `svcSendSyncRequest` decoupling (**`169.56 FPS` 720p *Hades*** exceeding 144 Hz on Iris Xe, **`75.91 FPS` 1080p / `24.36 FPS` 4K *MK8D*** `+57%`, **`28.75 FPS` 1080p / `15.71 FPS` 4K *Luigi's Mansion 3*** `+32%`).
 
 ---
 
@@ -19,23 +19,23 @@
 
 | # | Switch 2 Title (`Ounce` `.nup`) | Status | GTX 1650 (4 GiB Linux) — Native 4K | Intel Iris Xe (Win11 iGPU) — Native 4K | Verified Live 3D Highlights |
 |---:|---|---|---:|---:|---|
-| 1 | **Donkey Kong Bananza** (`3.2.0`) | **Playable** | `16.41 FPS` (`27.37 ms` p50) | **`65.83 FPS`** (`14.68 ms` p50, `44.57` 1% low) | Exceeds 60 Hz at native 4K on Iris Xe; 0 OOMs on 4 GiB |
-| 2 | **Yoshi & Mysterious Book** (`1.2.0`) | **Playable** | **`57.90 FPS`** (`17.16 ms` p50, **`3.58 ms` jit**) | `18.10 FPS` (`53.88 ms` p50) | Near-locked 60 FPS native 4K storybook platforming |
-| 3 | **Fast Fusion** (`1.0.0`) | **Playable** | **`49.70 FPS`** (`19.71 ms` p50, **`5.04 ms` jit**) | `20.60 FPS` (`46.60 ms` p50) | Deferred-lighting NaN fixed (`39.12` 1% low at 4K) |
-| 4 | **Zelda: Ocarina of Time S2** (`1.2.0`) | **Playable** | **`48.15 FPS`** (`14.13 ms` p50 = **`70.8` med**) | `19.95 FPS` (`54.89 FPS` @ 1440p) | `70.8 FPS` median native 4K pacing on GTX 1650 |
-| 5 | **SMB Wonder – S2 Edition** (`2.0.0`) | **Playable** | **`43.88 FPS`** warm (`18.35 ms` p50) | `11.27 FPS` (`62.61 FPS` w/ `dmnt:cht`) | 100% real save + live Switch 2 cheats verified |
+| 1 | **SMB Wonder – S2 Edition** (`2.0.0`) | **Playable** | **`69.74 FPS`** (`12.62 ms` p50, `1,127 MiB` VRAM) | `32.75 FPS` (`29.20 ms` p50) | Exceeds 60 Hz native 4K on GTX 1650; 100% save + live cheats |
+| 2 | **Donkey Kong Bananza** (`3.2.0`) | **Playable** | `18.63 FPS` (`22.54` @ 1620p, `2,017 MB` RAM) | **`65.83 FPS`** (`14.68 ms` p50, `44.57` 1% low) | Exceeds 60 Hz at native 4K on Iris Xe; 0 OOMs on 4 GiB |
+| 3 | **Yoshi & Mysterious Book** (`1.2.0`) | **Playable** | **`57.90 FPS`** (`17.16 ms` p50, **`3.58 ms` jit**) | `18.10 FPS` (`46.47 FPS` @ 1080p) | Near-locked 60 FPS native 4K (`--auto-tune` `-1.1 GiB` VRAM) |
+| 4 | **Fast Fusion** (`1.0.0`) | **Playable** | **`49.70 FPS`** (`19.71 ms` p50, **`5.04 ms` jit**) | `20.60 FPS` (`36.68 FPS` @ 1080p) | Deferred-lighting NaN fixed (`39.12` 1% low at 4K) |
+| 5 | **Zelda: Ocarina of Time S2** (`1.2.0`) | **Playable** | **`48.73 FPS`** (`12.92 ms` p50, `780 MiB` VRAM) | `19.95 FPS` (`54.89 FPS` @ 1440p) | `77.4 FPS` median native 4K pacing on GTX 1650 |
 | 6 | **Pokémon Pokopia** (`2.0.1`) | **Playable** | **`41.96 FPS`** (**`1.97 ms` jit**, `37.16` 1% low) | `16.55 FPS` (`56.50 FPS` @ 1080p) | Ultra-smooth `1.97 ms` frame jitter at native 4K |
 | 7 | **Hyrule Warriors: AoI** (`1.0.3`) | **Playable** | **`37.08 FPS`** (`25.90 ms` p50, `13.12 ms` jit) | **`33.99 FPS`** (`29.24 ms` p50, `9.90 ms` jit) | Ancient Hyrule volumetric lighting & foliage on both GPUs |
 | 8 | **Orbitals** (`1.0.5`) | **Playable** | **`32.44 FPS`** (`29.02 ms` p50, `7.61 ms` jit) | `6.51 FPS` (`29.88 FPS` @ 1080p) | Linux `/tmp` tmpfs stall fixed (`0 → 2,995` frames) |
 | 9 | **Switch 2 Welcome Tour** (`1.1.1`) | **Playable** | **`30.44 FPS`** (`14.97 ms` p50 = **`66.8` med**) | `11.47 FPS` | Joy-Con 2 Optical Mouse (`F12`) & GameChat verified |
-| 10 | **Star Fox (Switch 2)** (`1.2.0`) | **Playable** | **`30.23 FPS`** (`31.79 ms` p50, **`0` spill**) | `12.99 FPS` | Zero VRAM spill on 4 GiB GTX 1650 |
-| 11 | **Splatoon Raiders** (`1.1.0`) | **Playable** | **`27.59 FPS`** (`30.37 ms` p50) | `10.82 FPS` (`29.40 FPS` upscaled 4K) | 10-bit sRGB→Linear compute blit fixed solarization |
-| 12 | **Mario Tennis Fever** (`1.1.1`) | **Playable** | **`21.72 FPS`** (**`7.67 ms` jit**, `0` blowout) | `8.40 FPS` (`32.96 FPS` @ 720p) | `VK_NV_viewport_array2` + frame eviction fixed blowout |
-| 13 | **Fire Emblem: Fortune's Weave** (`1.1.1`) | **Playable** | Verified 4K (`libdav1d` AV1, `0` OOM) | **`26.39 FPS`** (`34.66 ms` p50) | AV1 GSV video decode + crisp 4K dialogue/tactical 3D |
-| 14 | **Kirby Air Riders** (`1.3.3`) | **Playable** | Verified 4K (`0` OOM) | **`11.91 FPS`** (Floria Fields 4K live) | **Loading stall fixed (`-12.6 GiB` RAM, `4×` cache load)** |
-| 15 | **Switch Sports Resort** (`1.1.0`) | **Playable** | `7.74 FPS` (`0` OOM) | **`9.15 FPS`** (`55.25 ms` p50) | Wuhu Island 4K + 6-axis IMU motion verified |
-| 16 | **Zelda: TotK – S2 Edition** (`1.4.3`) | **Playable** | **`7.71 FPS`** (clean teardown, `0` OOM) | `5.99 FPS` (`25.31` / `51.7` med @ 1440p) | 100% cross-gen save; entry-level 4K GPU-bound |
-| 17 | **Mario Kart World** (`1.8.0`) | **Playable** | **`6.08 FPS`** (`5.1×` p50 speedup, `0` OOM) | `2.83 FPS` (`22.89` / `56.8` med @ 1440p) | `31×` faster `vk_bset`; Mario Circuit Free Roam 4K |
+| 10 | **Star Fox (Switch 2)** (`1.2.0`) | **Playable** | **`30.36 FPS`** (`31.75 ms` p50, **`0` spill**) | `12.99 FPS` (`19.47 FPS` @ 1080p) | Zero VRAM spill on 4 GiB GTX 1650 (Wave 4 warm `29.45 FPS`) |
+| 11 | **Fire Emblem: Fortune's Weave** (`1.1.1`) | **Playable** | **`29.81 FPS`** (`libdav1d` AV1, `0` OOM) | **`26.39 FPS`** (`39.33 FPS` @ 1080p) | AV1 GSV video decode + crisp 4K dialogue/tactical 3D |
+| 12 | **Splatoon Raiders** (`1.1.0`) | **Playable** | **`27.59 FPS`** (`30.37 ms` p50) | `10.82 FPS` (`29.40 FPS` upscaled 4K) | 10-bit sRGB→Linear compute blit fixed solarization |
+| 13 | **Mario Tennis Fever** (`1.1.1`) | **Playable** | **`26.24 FPS`** (`36.06 ms` p50, `0` blowout) | `8.40 FPS` (`32.96 FPS` @ 720p) | `VK_NV_viewport_array2` + frame eviction fixed blowout |
+| 14 | **Zelda: TotK – S2 Edition** (`1.4.3`) | **Playable** | **`21.55 FPS`** (**`2.69×`** v0.4.0, `2,965 MB` RAM) | `5.99 FPS` (`25.31` / `51.7` med @ 1440p) | Wave 4 RT/texture pool + AVX2 BC7 (`-68%` RAM, `0` OOM) |
+| 15 | **Kirby Air Riders** (`1.3.3`) | **Playable** | **`20.92 FPS`** (`18.0 ms` p50 = **`55.6` med**, `rc=0`) | `11.91 FPS` (Floria Fields 4K live) | **Shutdown hang fixed (`rc=0`), non-blocking LTO drain** |
+| 16 | **Mario Kart World** (`1.8.0`) | **Playable** | **`11.42 FPS`** (`+61%` frames, `-58%` compute) | `2.83 FPS` (`22.89` @ 1440p; Iris Xe exposure bug) | `guest_write_journal` + native `0x3b` HLE; spotless 4K on NVIDIA |
+| 17 | **Switch Sports Resort** (`1.1.0`) | **Playable** | `7.74 FPS` (`0` OOM) | **`9.15 FPS`** (`55.25 ms` p50) | Wuhu Island 4K + 6-axis IMU motion verified |
 
 ---
 
@@ -62,7 +62,7 @@
 
 Measured sequentially on the identical i9-12900HK + Intel Iris Xe system (`1× Docked Vulkan`, warm cache, `Dummy` audio, `VK_LAYER_RYU_bench`, 3+ screenshots visually inspected strictly inside each live gameplay window):
 
-| Flagship Title (Live 3D Scene) | SwitchEmu `v0.4.0` | Ryubing Canary 1.4.8 | Key Advantage |
+| Flagship Title (Live 3D Scene) | SwitchEmu `v0.5.0` | Ryubing Canary 1.4.8 | Key Advantage |
 |---|---:|---:|---|
 | **Hades** *(Unbounded, Tartarus)* | **144.08 FPS** • **`6.24 ms` P50** • **`63.28` 1% low** • **5,146 MB** | 99.35 FPS • `9.78 ms` P50 • `38.61` 1% low • 7,074 MB | **+45.0% faster, -1.9 GB RAM** |
 | **Super Smash Bros. Ultimate** *(Unbounded, live combat)* | **79.80 FPS** • **`18.47 ms` P95** • **`11.65` 1% low** | 55.78 FPS • `47.09 ms` P95 • `7.19` 1% low | **+43.1% faster, 2.55× tighter P95, +62.0% 1% low** |
@@ -74,7 +74,7 @@ Measured sequentially on the identical i9-12900HK + Intel Iris Xe system (`1× D
 
 ---
 
-## Switch 2 and Switch 1 Gameplay Screenshots (`v0.4.0` — Native 4K `3840×2160`)
+## Switch 2 and Switch 1 Gameplay Screenshots (`v0.5.0` — Native 4K `3840×2160`)
 
 ### Nintendo Switch 2 Games (`Ounce` / Ampere T239)
 

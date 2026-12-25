@@ -27,7 +27,7 @@ All GitHub Actions workflows use **SHA-pinned action commits** and **least-privi
    - `cargo fmt --all --check`
    - `cargo clippy --workspace --all-targets` (`#![deny(warnings)]`, `pedantic`, `nursery`)
    - `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps`
-   - Full workspace test suite (`cargo test --workspace --locked`, **3,032 / 3,032** local tests + full `armeilleure` suite on Ubuntu CI)
+   - Full workspace test suite (`cargo test --workspace --locked`, **3,277 / 3,277** local tests + full `armeilleure` suite on Ubuntu CI)
    - DCO 1.1 `Signed-off-by:` verification on all Pull Requests & SSH-signed release tags (`v0.4.0+`)
    - `cargo-audit` (RustSec advisory scan) & `cargo-deny` (licenses, bans, sources, advisories — **0 advisories, 0 unmaintained crates**)
 2. **CodeQL Security & Quality (`codeql.yml`)**: Static taint & vulnerability analysis on Rust and Python code on every push, PR, and weekly schedule.

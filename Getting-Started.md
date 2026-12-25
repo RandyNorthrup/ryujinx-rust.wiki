@@ -4,7 +4,7 @@
   <img src="images/banner.png" alt="SwitchEmu Banner" width="760" />
 </p>
 
-This guide walks through installing or building **SwitchEmu (`ryujinx-rust` `v0.4.0`)**, installing your legally dumped Nintendo Switch / Switch 2 keys and firmware, and launching your first title in Desktop Mode, Native 4K (`--native-4k`), or Switch 2 Big Picture Mode. Before you begin, check how your game runs in the **[SwitchEmu compatibility database](https://compat.switchemu.dev/games/tested)**. For a short overview of the project, see **[switchemu.dev](https://switchemu.dev)**.
+This guide walks through installing or building **SwitchEmu (`ryujinx-rust` `v0.5.0`)**, installing your legally dumped Nintendo Switch / Switch 2 keys and firmware, and launching your first title in Desktop Mode, Auto-Tune (`--auto-tune`), Native 4K (`--native-4k`), or Switch 2 Big Picture Mode. Before you begin, check how your game runs in the **[SwitchEmu compatibility database](https://compat.switchemu.dev/games/tested)**. For a short overview of the project, see **[switchemu.dev](https://switchemu.dev)**.
 
 > **Legal Notice:** SwitchEmu contains zero copyrighted Nintendo code, firmware, cryptographic keys, or game files. You must dump `prod.keys`, `title.keys`, system firmware, and game titles from your own Nintendo Switch / Switch 2 hardware.
 
@@ -18,7 +18,7 @@ This guide walks through installing or building **SwitchEmu (`ryujinx-rust` `v0.
 | **CPU** | 64-bit x86_64 or AArch64 (4+ threads) | 8+ threads with AVX2 / NEON |
 | **GPU** | Vulkan 1.2+ or OpenGL 4.6+ | Vulkan 1.3+ with `VK_EXT_graphics_pipeline_library` (GPL) & `EDS1`/`EDS2` |
 | **RAM** | 8 GiB | 16 GiB+ (recommended for Switch 2 titles) |
-| **Rust Toolchain (source build)** | Rust 1.89.0+ (Edition 2024) | Latest stable Rust |
+| **Rust Toolchain (source build)** | Rust 1.85+ (MSRV, Edition 2024) | Rust 1.100.1 (`rust-toolchain.toml`) |
 
 ---
 
@@ -98,6 +98,9 @@ Compiled release binaries are written to:
 ```bash
 # Launch Switch 2 Big Picture Mode
 ./target/release/ryujinx-rust --big-picture
+
+# Auto-adjust settings for your GPU & VRAM toward 30 / 60 / 120 / 144 Hz
+./target/release/ryujinx-rust --auto-tune --auto-target-fps 60 /path/to/game.nup
 
 # Boot a Switch 1 or Switch 2 (.nup) title in true Native 4K (3840x2160) & 120 Hz pacing
 ./target/release/ryujinx-rust --native-4k --vsync-mode custom --custom-refresh-rate 120 /path/to/game.nup

@@ -7,7 +7,7 @@ SwitchEmu includes both a controller-first **Switch 2 Big Picture Mode (`--big-p
 ## Switch 2 Big Picture Mode (`--big-picture` / `F11`)
 
 Launch directly into 10-foot couch/handheld mode with `./ryujinx-rust --big-picture` or switch seamlessly between Desktop Mode and Big Picture Mode at any time:
-- **Authentic Switch 2 Dark & Light HOME Shell**: Rounded cover-art tile carousel with glowing electric cyan / coral-red active focus ring, floating title headline, `"DOCKED 4K"` indicator, Switch 1 / Switch 2 / Format / Version badges, `120 / 144 / 240 Hz` Quick Settings presets, and circular bottom dock (`ALL`, `S2`, `S1`, `FAV`, `DB`, `RPT`, `BUG`, `DSC`, `SET`, `PAD`, `UPD`, `WIN`).
+- **Authentic Switch 2 Dark & Light HOME Shell**: Rounded cover-art tile carousel with glowing electric cyan / coral-red active focus ring, floating title headline, `"DOCKED 4K"` indicator, Switch 1 / Switch 2 / Format / Version badges, **Auto-Tune** & `120 / 144 / 240 Hz` Quick Settings presets, **"Star on GitHub"** dock action, and circular bottom dock (`ALL`, `S2`, `S1`, `FAV`, `DB`, `RPT`, `BUG`, `DSC`, `SET`, `PAD`, `UPD`, `WIN`).
 - **100% Controller & Keyboard Navigable**: Edge-detected D-Pad and analog-stick repeat (`A` Launch, `B` Back/Desktop, `+` Game Options, `Y` Quick Settings, `L`/`R` Filter Tabs) via `gilrs` gamepads or keyboard — zero mouse required.
 - **Built-In Compatibility, Bug & Crash Dump Reporting (`RPT` / `BUG` / `DSC` Dock Icons)**: Submit privacy-sanitized compatibility reports, upload crash/diagnostic dumps with a shareable `DUMP-...` reference ID, file pre-filled GitHub issues, or jump into our **[Discord Community](https://discord.gg/UJwzDaa5aY)** straight from the emulator.
 
@@ -33,7 +33,7 @@ Configure every subsystem live and persist to `Config.json`:
 - **General**: Game directories, dark/light theme, UI locale (all **20 Switch/Ryujinx locales**, 996 keys, including RTL support), Discord Rich Presence.
 - **System**: Docked (1080p / 1440p S2) vs Handheld (720p), DRAM expansion (`4 GiB` / `6 GiB` / `8 GiB` / `12 GiB`), system region/language/timezone, RTC clock offset, one-click Keys & Firmware installers.
 - **CPU**: PPTC native code cache toggle, memory mode, background Tier-1 optimization.
-- **Graphics**: Vulkan / OpenGL backend selector, Native 4K (`3840×2160`) Docked toggle, VSync mode (`Switch` up to `120 Hz` on Switch 2, `Unbounded`, `Custom Hz` with `120/144/240 Hz` presets), resolution scale (`0.5×` to `4×` + custom), aspect ratio, scaling filter (`Bilinear`, `Nearest`, `AMD FSR`), anti-aliasing (`None`, `FXAA`, `SMAA`), anisotropic filtering (`Auto`, `2×`–`16×`), VRAM usage mode (`Aggressive`, `Balanced`, `Conservative`), shader cache, MacroHLE, ASTC recompression, and live performance HUD.
+- **Graphics**: Vulkan / OpenGL backend selector, **Auto-Adjust Performance Settings (`--auto-tune`)** + one-click **Auto-Tune Now** (`30/60/120/144 Hz` targets), Native 4K (`3840×2160`) Docked toggle, VSync mode (`Switch` up to `120 Hz` on Switch 2, `Unbounded`, `Custom Hz` with `120/144/240 Hz` presets), resolution scale (`0.5×` to `4×` + custom), aspect ratio, scaling filter (`Bilinear`, `Nearest`, `AMD FSR`), anti-aliasing (`None`, `FXAA`, `SMAA`), anisotropic filtering (`Auto`, `2×`–`16×`), VRAM usage mode (`Aggressive`, `Balanced`, `Conservative`), shader cache, MacroHLE, ASTC recompression, and live performance HUD.
 - **Audio**: Output device selector (`cpal` native audio + time-stretching), master volume slider.
 - **Network**: LAN LDN multiplayer configuration and host interface selection.
 - **Logging**: Granular `tracing` filter controls.
@@ -51,8 +51,8 @@ Select any title and click **Properties** to manage:
 - **Save Manager & Inspector**: One-click ZIP backup, restore, delete, `--import-save` (auto-unwraps JKSV/EdiZon wrapper dirs & supports `--device-save`), `--inspect-save` container analyzer, and direct save migration from existing Ryujinx, Yuzu, Eden, Citron, or Sudachi installations.
 - **Per-Game Overrides**: Override backend, resolution scale, VSync, DRAM size, VRAM mode, shader cache, PPTC, and HUD per Title ID.
 
-### 4. Profiles, Virtual Amiibo & About
-Manage Switch user profiles, load `.bin` or virtual `.json` Amiibo tags, sync keys/firmware/saves from external emulators, verify ROM integrity (`--verify-rom`), and inspect version & build diagnostics.
+### 4. Profiles, Virtual Amiibo & Help / About
+Manage Switch user profiles, load `.bin` or virtual `.json` Amiibo tags, sync keys/firmware/saves from external emulators, verify ROM integrity (`--verify-rom`), open **Star on GitHub** from Help/About, and inspect version & build diagnostics.
 
 <p align="center">
   <img src="images/gui-about.png" alt="SwitchEmu Profiles and About Panel" width="760" />

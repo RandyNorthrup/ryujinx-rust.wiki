@@ -13,7 +13,7 @@ SwitchEmu is an open-source emulator and does **not** distribute copyrighted key
 Partly. The Switch 1 core is a Rust port of Ryujinx, the MIT-licensed emulator written in C#, which was also the reference for testing and debugging. Switch 2 support, native 4K mode, Big Picture mode, and the cheat engine are clean-room work added on top: they were not ported from Ryujinx. The Switch 2 GPU code follows public NVIDIA documentation and the MIT-licensed Mesa drivers.
 
 ### Which firmware, key versions, and formats are supported?
-SwitchEmu `v0.4.0` supports:
+SwitchEmu `v0.5.0` supports:
 - **Nintendo Switch 1 (`NX`)**: `.nsp`, `.xci` (including automatic bundled `Patch` CNMT loading on revised carts), `.nsz`/`.ncz`, `.nro`, BKTR updates, and DLC up through **Firmware 23.6.0 / Keys 23.5.0+**.
 - **Nintendo Switch 2 (`Ounce`)**: `.nup` and `zbic` compressed packages (with disk-backed `/var/tmp` extent caching on Linux to prevent `/tmp` `tmpfs` exhaustion), native 4K (`3840×2160`) & `120 Hz` display modes, and Switch 2 firmware/keyset derivation (symmetric Switch 1/2 fallback).
 
@@ -26,8 +26,8 @@ Run SwitchEmu's built-in container/NCA integrity verifier before launching:
 ### Does SwitchEmu support Switch 2 Big Picture Mode and Joy-Con 2 Optical Mouse?
 Yes! Launch `./target/release/ryujinx-rust --big-picture` (or press **`F11`** in the launcher) for the controller-first Switch 2 HOME interface, and press **`F12`** in-game to toggle **Joy-Con 2 Optical Mouse Mode**.
 
-### Where can I check game compatibility or submit a test report?
-Visit our live Compatibility Portal at **[https://compat.switchemu.dev](https://compat.switchemu.dev)**, or click **RPT** in Switch 2 Big Picture Mode to submit a privacy-sanitized report directly from the emulator.
+### Where can I check game compatibility, refresh-rate tiers, or submit a test report?
+Visit our live Compatibility Portal at **[https://compat.switchemu.dev](https://compat.switchemu.dev)** for per-refresh-rate (`30 / 60 / 120 / 144 Hz`) quality-tier benchmarks per GPU, pass `--auto-tune --auto-target-fps <HZ>` to auto-adjust settings for your PC, or click **RPT** in Switch 2 Big Picture Mode to submit a privacy-sanitized report directly from the emulator.
 
 ### Does SwitchEmu support updates (BKTR), DLC, mods, and cheats?
 Yes! In the desktop GUI, select any title → **Properties** to attach `.nsp` updates (BKTR), add DLC `.nsp` packages, install Atmosphère ExeFS IPS / LayeredFS `.zip` mods, and load Atmosphère `.txt` / `.pchtxt` cheats. Press **`F2`** during gameplay to hot-reload cheats live.
